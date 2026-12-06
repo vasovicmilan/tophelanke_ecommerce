@@ -1,0 +1,253 @@
+<%- include("../includes/head") %>
+<%- include("../includes/navigation") %>
+
+<%
+  const isEsma = data.service.kategorije && data.service.kategorije.some(function(k) { return String(k).toUpperCase() === "ESMA"; });
+  const variants = data.service.varijante || [];
+  const prices = variants.map(function(v) { return parseInt(String(v.cena).replace(/[^\d]/g, ""), 10); }).filter(function(n) { return !isNaN(n); });
+  let priceRange = null;
+  if (prices.length === 1) {
+    priceRange = variants[0].cena;
+  } else if (prices.length > 1) {
+    priceRange = `od ${Math.min.apply(null, prices)} ${typeof currencySymbol !== "undefined" ? currencySymbol : "RSD"}`;
+  }
+  const opisPasusi = (data.service.dugiOpis || "").split(/\n+/).map(function(p) { return p.trim(); }).filter(Boolean);
+%>
+
+<main>
+  <%- include("../includes/flash-messages") %>
+
+  <section class="bg-white py-4">
+    <div class="container">
+      <%- include("../includes/breadcrumbs") %>
+
+      <div class="detail-layout">
+        <%- include("../includes/components/media-viewer", { slika: data.service.slika, galerija: data.service.galerija, videi: data.service.videi, naziv: data.service.naziv, oznaka: isEsma ? 'ESMA' : '', oznakaKlasa: 'text-bg-dark bg-opacity-75' }) %>
+
+        <div class="detail-info">
+          <% if (data.service.kategorije && data.service.kategorije.length > 0) { %>
+            <p class="section-eyebrow"><%= data.service.kategorije[0] %></p>
+          <% } %>
+          <h1 class="h2 mb-3"><%= data.service.naziv %></h1>
+          <p class="lead text-muted"><%= data.service.kratakOpis %></p>
+
+          <% if (data.service.tagovi && data.service.tagovi.length > 0) { %>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <% data.service.tagovi.forEach(function(tag) { %>
+                <span class="badge rounded-pill bg-light text-muted border">#<%= tag %></span>
+              <% }) %>
+            </div>
+          <% } %>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+            <% if (priceRange) { %>
+              <strong class="fs-4 text-primary-emphasis"><%= priceRange %></strong>
+            <% } %>
+            <a href="#varijante" class="btn btn-primary rounded-pill px-4">Zakažite termin</a>
+            <a href="/kontakt" class="small fw-semibold text-decoration-none">Imate pitanje? Kontaktirajte nas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (opisPasusi.length > 0) { %>
+    <section class="bg-light border-top border-bottom py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <p class="section-eyebrow">O tretmanu</p>
+            <% opisPasusi.forEach(function(p) { %>
+              <p class="text-muted"><%= p %></p>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (variants.length > 0) { %>
+  <% if (data.relatedProducts && data.relatedProducts.length > 0) { %>
+    <section class="bg-light border-top py-5">
+      <div class="container">
+        <p class="section-eyebrow">Za bolji rezultat</p>
+        <h2 class="h3 mb-4">Preporučeni preparati</h2>
+        <div class="row g-4">
+          <% data.relatedProducts.forEach(function(p) { %>
+            <div class="col-md-3">
+              <a href="/prodavnica/<%= p.slug %>" class="card h-100 shadow-sm hover-lift text-decoration-none text-dark">
+                <% if (p.slika && p.slika.url) { const v = p.slika.variants || {}; const sp = []; if (v.thumb) sp.push(`${v.thumb} 300w`); if (v.medium) sp.push(`${v.medium} 800w`); %><img src="<%= p.slika.url %>" <% if (sp.length > 1) { %>srcset="<%= sp.join(', ') %>" sizes="(min-width: 768px) 33vw, 100vw"<% } %> class="card-img-top product-card-img" alt="<%= p.slika.alt || p.naziv %>" loading="lazy" decoding="async"><% } %>
+                <div class="card-body">
+                  <span class="h6"><%= p.naziv %></span>
+                </div>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+    <section id="varijante" class="container py-5">
+      <p class="section-eyebrow">Zakazivanje</p>
+      <h2 class="h3 mb-4">Izaberite varijantu</h2>
+      <div class="row g-4">
+        <% variants.forEach(function(variant) { %>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm hover-lift <%= variant.najbolji ? 'border-primary' : '' %>">
+              <div class="card-body d-flex flex-column">
+                <% if (variant.oznaka || variant.najbolji) { %>
+                  <span class="badge <%= variant.najbolji ? 'text-bg-warning' : 'text-bg-secondary' %> mb-2 align-self-start"><%= variant.oznaka || "Najbolja vrednost" %></span>
+                <% } %>
+                <h3 class="h5"><%= variant.naziv %></h3>
+                <p class="text-muted small mono"><%= variant.trajanje %> &middot; <%= sessionsLabel(variant.brojSeansi) %></p>
+                <div class="mt-auto pt-2 border-top">
+                  <div class="d-flex align-items-baseline gap-2 mb-3">
+                    <strong class="fs-5 price-mono"><%= variant.cena %></strong>
+                    <% if (variant.staraCena) { %><span class="text-muted text-decoration-line-through small price-mono"><%= variant.staraCena %></span><% } %>
+                    <%- include("../includes/components/price-eur", { eur: variant.cenaEur, oldEur: variant.staraCenaEur }) %>
+                  </div>
+                  <a href="/zakazivanje/<%= data.service.slug %>/termin?servicePackageId=<%= variant.id %>" class="btn btn-primary rounded-pill w-100">Zakaži</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (data.service.karakteristike && data.service.karakteristike.length > 0) { %>
+    <section class="bg-light border-top border-bottom py-5">
+      <div class="container">
+        <p class="section-eyebrow">Prednosti</p>
+        <h2 class="h3 mb-4">Šta dobijate</h2>
+        <div class="row g-4">
+          <% data.service.karakteristike.forEach(function(f) { %>
+            <div class="col-md-4">
+              <% if (f.ikona) { %>
+                <div class="d-flex align-items-center justify-content-center bg-primary-subtle text-primary-emphasis rounded-circle icon-circle-lg mb-3">
+                  <i class="bi <%= f.ikona %> fs-4"></i>
+                </div>
+              <% } %>
+              <h3 class="h6"><%= f.naziv %></h3>
+              <p class="text-muted small"><%= f.opis %></p>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (data.service.tabelaPoredjenja && data.service.tabelaPoredjenja.redovi && data.service.tabelaPoredjenja.redovi.length > 0) { %>
+    <section class="container py-5">
+      <p class="section-eyebrow">Poređenje</p>
+      <h2 class="h3 mb-4">Kako se razlikuje od sličnih tretmana</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th></th>
+              <% data.service.tabelaPoredjenja.kolone.forEach(function(col) { %><th><%= col %></th><% }) %>
+            </tr>
+          </thead>
+          <tbody>
+            <% data.service.tabelaPoredjenja.redovi.forEach(function(row) { %>
+              <tr>
+                <th scope="row"><%= row.label %></th>
+                <% row.values.forEach(function(v) { %><td><%= v %></td><% }) %>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (data.service.opremaNapomena) { %>
+    <section class="bg-light border-top py-4">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <p class="text-muted mb-2"><%= data.service.opremaNapomena.tekst %></p>
+            <a href="<%= data.service.opremaNapomena.dugmeUrl %>" class="btn btn-outline-secondary btn-sm"><%= data.service.opremaNapomena.dugmeTekst %></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (data.service.povezaniPostovi && data.service.povezaniPostovi.length > 0) { %>
+    <section class="bg-white border-top py-5">
+      <div class="container">
+        <p class="section-eyebrow">Saznajte više</p>
+        <h2 class="h3 mb-4">Iz našeg bloga</h2>
+        <div class="row g-4">
+          <% data.service.povezaniPostovi.slice(0, 4).forEach(function(post) { %>
+            <div class="col-md-3">
+              <a href="/blog/<%= post.slug %>" class="card h-100 shadow-sm hover-lift text-decoration-none text-dark">
+                <% if (post.slika && post.slika.url) { const v = post.slika.variants || {}; const sp = []; if (v.thumb) sp.push(`${v.thumb} 300w`); if (v.medium) sp.push(`${v.medium} 800w`); %><img src="<%= post.slika.url %>" <% if (sp.length > 1) { %>srcset="<%= sp.join(', ') %>" sizes="(min-width: 768px) 33vw, 100vw"<% } %> class="card-img-top product-card-img" alt="<%= post.slika.alt || post.naslov %>" loading="lazy" decoding="async"><% } %>
+                <div class="card-body">
+                  <span class="h6"><%= post.naslov %></span>
+                </div>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (data.service.faq && data.service.faq.length > 0) { %>
+    <section class="bg-light border-top py-5">
+      <div class="container">
+        <p class="section-eyebrow justify-content-center d-flex">Pitanja</p>
+        <h2 class="h3 mb-4 text-center">Česta pitanja</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <%- include("../includes/components/faq", { faq: data.service.faq }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="container py-5">
+    <p class="section-eyebrow">Utisci klijenata</p>
+    <h2 class="h3 mb-4">Šta kažu naši klijenti</h2>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <% if (data.testimonials && data.testimonials.length > 0) { %>
+          <div class="d-flex flex-column gap-3">
+            <% data.testimonials.forEach(function(t) { %>
+              <%- include("../includes/components/card-testimonial", { testimonial: t }) %>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="text-muted">Budite prvi koji će ostaviti utisak o ovom tretmanu.</p>
+        <% } %>
+      </div>
+      <div class="col-lg-5">
+        <%- include("../includes/components/testimonial-form", { serviceId: data.service.id }) %>
+      </div>
+    </div>
+  </section>
+
+  <% if (data.relatedServices && data.relatedServices.length > 0) { %>
+    <section class="bg-white border-top py-5">
+      <div class="container">
+        <p class="section-eyebrow">Pogledajte i</p>
+        <h2 class="h3 mb-4">Slične usluge</h2>
+        <div class="row g-4">
+          <% data.relatedServices.forEach(function(s) { %>
+            <div class="col-md-4">
+              <%- include("../includes/components/card-service", { service: s }) %>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<%- include("../includes/footer") %>

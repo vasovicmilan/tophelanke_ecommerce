@@ -1,0 +1,23 @@
+{
+  "name": "TopHelanke",
+  "short_name": "TopHelanke",
+  "description": "Online prodavnica ženske garderobe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcf8f6",
+  "theme_color": "#2f1e20",
+  "lang": "sr",
+  "icons": [
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

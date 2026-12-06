@@ -1,0 +1,14 @@
+<%- include("_layout", {
+  title: "Termin otkazan",
+  eyebrow: "Admin · Termin",
+  heading: "Termin otkazan",
+  preheader: "Jedan termin je otkazan",
+  body: `
+    ${infoTable(
+      infoRow("Klijent", appointment.korisnik?.ime || "-") +
+      infoRow("Usluga", appointment.usluga?.naziv || "-") +
+      infoRow("Termin", appointment.termin?.pocetak || "-") +
+      (appointment.razlogOtkazivanja ? infoRow("Razlog", appointment.razlogOtkazivanja) : "")
+    )}
+  `
+}) %>

@@ -1,0 +1,105 @@
+<%- include("../includes/head") %>
+<%- include("../includes/navigation") %>
+
+<main>
+  <%- include("../includes/flash-messages") %>
+
+  <section class="bg-white py-5">
+    <div class="container">
+      <%- include("../includes/breadcrumbs") %>
+
+      <p class="section-eyebrow">Edukativni kutak</p>
+      <h1 class="h2 mb-3">Uputstva i video tutorijali</h1>
+      <% const st = data.catalog.stats || { both: 0, desktopOnly: 0, mobileOnly: 0 }; %>
+      <p class="lead text-muted mb-4">Kratki video snimci koji korak po korak pokazuju gde se klikće, sa titlovima.
+        <% if (st.desktopOnly === 0 && st.mobileOnly === 0) { %>
+          Svaki postoji u verziji za računar i za telefon.
+        <% } else { %>
+          Većina postoji u verziji za računar i za telefon
+          (<% if (st.desktopOnly > 0) { %>samo za računar: <%= st.desktopOnly %><% } %><% if (st.desktopOnly > 0 && st.mobileOnly > 0) { %>; <% } %><% if (st.mobileOnly > 0) { %>samo za telefon: <%= st.mobileOnly %><% } %>).
+          Ako izabrana verzija ne postoji, prikazuje se ona koja postoji.
+        <% } %>
+      </p>
+
+      <% if (!data.isLoggedInUser) { %>
+        <div class="alert alert-info">Prikazana su uputstva za sve posetioce. <a href="/prijava">Prijavite se</a> da vidite i uputstva za svoj nalog.</div>
+      <% } %>
+
+      <% if (data.catalog.total === 0) { %>
+        <p class="text-muted">Uputstva još nisu objavljena.</p>
+      <% } else { %>
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-4" id="tutorialsControls">
+          <div class="btn-group" role="group" aria-label="Uređaj">
+            <button type="button" class="btn btn-outline-primary active" data-device-choice="desktop">Računar</button>
+            <button type="button" class="btn btn-outline-primary" data-device-choice="mobile">Telefon</button>
+          </div>
+          <div class="btn-group" role="group" aria-label="Jezik titlova">
+            <button type="button" class="btn btn-outline-secondary active" data-lang-choice="sr">Srpski</button>
+            <button type="button" class="btn btn-outline-secondary" data-lang-choice="en">English</button>
+          </div>
+          <% if (data.catalog.total > 6) { %>
+            <div class="flex-grow-1" style="min-width: 220px; max-width: 420px;">
+              <label for="tutorialSearch" class="visually-hidden">Pretraga uputstava</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="search" id="tutorialSearch" class="form-control" placeholder="Pretraži uputstva…" autocomplete="off">
+              </div>
+            </div>
+          <% } %>
+        </div>
+        <p class="text-muted" id="tutorialNoResults" hidden>Nijedno uputstvo ne odgovara pretrazi.</p>
+
+        <% const collapsible = data.catalog.total > 6; %>
+        <% data.catalog.sections.forEach(function (section, sectionIndex) { %>
+          <% if (collapsible) { %>
+          <details class="tutorial-group mt-4" data-tutorial-group <%- sectionIndex === 0 ? 'open' : '' %>>
+            <summary class="tutorial-group-title"><span class="h4 mb-0"><%= section.label %></span> <span class="badge text-bg-light border" data-group-count><%= section.items.length %></span></summary>
+          <% } else { %>
+          <h2 class="h4 mt-5 mb-3"><%= section.label %></h2>
+          <% } %>
+          <div class="row g-4 mt-0">
+            <% section.items.forEach(function (item) { %>
+              <div class="col-md-6 col-xl-4">
+                <div class="card h-100 shadow-sm tutorial-card"
+                     data-tutorial-id="<%= item.id %>"
+                     data-variants="<%= Object.keys(item.variants).join(',') %>"
+                     data-langs-desktop="<%= (item.variants.desktop ? item.variants.desktop.langs : []).join(',') %>"
+                     data-langs-mobile="<%= (item.variants.mobile ? item.variants.mobile.langs : []).join(',') %>"
+                     data-poster-desktop="<%= item.variants.desktop && item.variants.desktop.hasPoster ? '1' : '' %>"
+                     data-poster-mobile="<%= item.variants.mobile && item.variants.mobile.hasPoster ? '1' : '' %>"
+                     data-poster-v-desktop="<%= item.variants.desktop ? item.variants.desktop.posterVersion : '' %>"
+                     data-poster-v-mobile="<%= item.variants.mobile ? item.variants.mobile.posterVersion : '' %>"
+                     data-poster-langs-desktop="<%= (item.variants.desktop ? item.variants.desktop.posterLangs : []).join(',') %>"
+                     data-poster-langs-mobile="<%= (item.variants.mobile ? item.variants.mobile.posterLangs : []).join(',') %>">
+                  <div class="ratio ratio-16x9 bg-dark tutorial-player-box">
+                    <button type="button" class="btn btn-dark border-0 rounded-0 tutorial-play" aria-label="Pusti: <%= item.title.sr %>">
+                      <i class="bi bi-play-circle fs-1" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <h3 class="h6 card-title mb-2" data-title-sr="<%= item.title.sr %>" data-title-en="<%= item.title.en %>"><%= item.title.sr %></h3>
+                    <p class="small text-muted mb-0" data-intro-sr="<%= item.intro.sr %>" data-intro-en="<%= item.intro.en %>"><%= item.intro.sr %></p>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+          <% if (collapsible) { %></details><% } %>
+        <% }) %>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%# enlarged player: a phone recording is a tall, narrow video - in a small card it would be unreadable %>
+<dialog id="tutorialDialog" class="tutorial-dialog" aria-labelledby="tutorialDialogTitle">
+  <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
+    <h2 class="h6 mb-0" id="tutorialDialogTitle"></h2>
+    <button type="button" class="btn-close" aria-label="Zatvori" data-dialog-close></button>
+  </div>
+  <div class="tutorial-dialog-body"></div>
+</dialog>
+
+<script src="/js/tutorials.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '' %>"></script>
+
+<%- include("../includes/footer") %>

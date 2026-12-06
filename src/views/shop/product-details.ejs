@@ -1,0 +1,196 @@
+<%- include("../includes/head") %>
+<%- include("../includes/navigation") %>
+
+<main>
+  <%- include("../includes/flash-messages") %>
+
+  <section class="bg-white py-4">
+    <div class="container">
+      <%- include("../includes/breadcrumbs") %>
+
+      <div class="detail-layout">
+        <%- include("../includes/components/media-viewer", { slika: data.product.slika, galerija: data.product.galerija, videi: data.product.videi, naziv: data.product.naziv, oznaka: data.product.oznaka, oznakaKlasa: data.product.oznakaRaw === 'sale' ? 'bg-danger' : 'bg-primary' }) %>
+
+        <div class="detail-info">
+          <% if (data.product.kategorije && data.product.kategorije.length > 0) { %>
+            <p class="section-eyebrow"><%= data.product.kategorije[0] %></p>
+          <% } %>
+          <h1 class="h2 mb-3"><%= data.product.naziv %></h1>
+          <p class="text-muted"><%= data.product.kratakOpis %></p>
+
+  <% if (data.product.varijante && data.product.varijante.length > 0) { %>
+    <div class="my-4">
+      <% if (data.product.naUpit) { %>
+        <h2 class="h5 mb-2">Cena na upit</h2>
+        <p class="text-muted mb-4" >Cena ovog proizvoda zavisi od trenutnih uslova nabavke i transporta, pa je ne možemo prikazati unapred. Kontaktirajte nas i javićemo vam tačnu cenu u najkraćem roku.</p>
+        <div class="row g-4 mb-4">
+          <% data.product.varijante.forEach(function(variant) { %>
+            <div class="col-sm-6">
+              <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                  <h3 class="h5 mb-0"><%= variant.naziv %></h3>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <a href="/kontakt?tema=<%= encodeURIComponent('Cena na upit: ' + data.product.naziv) %>" class="btn btn-primary rounded-pill px-4">Kontaktirajte nas za cenu</a>
+      <% } else { %>
+        <% const hasOptions = data.product.varijante.some(function(v) { return v.velicina || v.boja; }); %>
+        <% if (hasOptions) { %>
+        <h2 class="visually-hidden">Izaberite varijantu</h2>
+        <%- include("../includes/components/variant-picker") %>
+        <% } else { %>
+        <h2 class="h6 mb-3">Izaberite varijantu</h2>
+        <div class="row g-4">
+          <% data.product.varijante.forEach(function(variant) { %>
+            <div class="col-sm-6">
+              <div class="card h-100 shadow-sm hover-lift <%= variant.najbolja ? 'border-primary' : '' %>">
+                <div class="card-body d-flex flex-column">
+                  <% if (variant.najbolja) { %>
+                    <span class="badge text-bg-warning mb-2 align-self-start">Najbolja vrednost</span>
+                  <% } %>
+                  <h3 class="h5"><%= variant.naziv %></h3>
+                  <div class="d-flex align-items-baseline gap-2 mb-3">
+                    <strong class="fs-5 price-mono"><%= variant.cena %> <%= currencySymbol %></strong>
+                    <% if (variant.staraCena) { %><span class="text-muted text-decoration-line-through small price-mono"><%= variant.staraCena %> <%= currencySymbol %></span><% } %>
+                    <%- include("../includes/components/price-eur", { eur: variant.cenaEur, oldEur: variant.staraCenaEur }) %>
+                  </div>
+
+                  <% if (variant.naStanju) { %>
+                    <form action="/korpa/dodaj" method="POST" class="mt-auto d-flex gap-2">
+                      <input type="hidden" name="CSRFToken" value="<%= csrfToken %>">
+                      <input type="hidden" name="productId" value="<%= data.product.id %>">
+                      <input type="hidden" name="variantId" value="<%= variant.id %>">
+                      <input type="number" name="quantity" value="1" min="1" max="<%= variant.stanje %>" class="form-control form-control-sm quantity-input">
+                      <button type="submit" class="btn btn-primary rounded-pill flex-grow-1">Dodaj u korpu</button>
+                    </form>
+                  <% } else if (data.product.poNarudzbini) { %>
+                    <div class="mt-auto">
+                      <div class="small text-muted mb-2">Dostupno po narudžbini</div>
+                      <a href="/kontakt?tema=<%= encodeURIComponent('Upit: ' + data.product.naziv + ' - ' + variant.naziv) %>" class="btn btn-primary rounded-pill w-100">Pošalji upit</a>
+                    </div>
+                  <% } else { %>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill mt-auto" disabled>Nema na stanju</button>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <% } %>
+      <% } %>
+    </div>
+  <% } %>
+
+          <% if (data.product.tagovi && data.product.tagovi.length > 0) { %>
+            <div class="d-flex flex-wrap gap-2">
+              <% data.product.tagovi.forEach(function(tag) { %>
+                <span class="badge rounded-pill bg-light text-muted border">#<%= tag %></span>
+              <% }) %>
+            </div>
+          <% } %>
+          <% if (data.product.dugiOpis && data.product.dugiOpis.length > 0) { %>
+            <details class="detail-more mt-4" open>
+              <summary>O proizvodu</summary>
+              <div class="article-body pb-2">
+                <%- include("../includes/components/content-blocks-render", { blocks: data.product.dugiOpis }) %>
+              </div>
+            </details>
+          <% } %>
+          <% if ((data.product.varijante || []).some(function(v) { return v.mere && v.mere.length; })) { %>
+            <details class="detail-more">
+              <summary>Tabela mera</summary>
+              <%- include("../includes/components/size-table") %>
+            </details>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <% if (features.booking && data.relatedServices && data.relatedServices.length > 0) { %>
+    <section class="border-top border-bottom py-5">
+      <div class="container">
+        <p class="section-eyebrow">Koristimo u praksi</p>
+        <h2 class="h3 mb-4">Povezane usluge</h2>
+        <div class="row g-4">
+          <% data.relatedServices.forEach(function(s) { %>
+            <div class="col-md-3">
+              <a href="/usluge/<%= s.slug %>" class="card h-100 shadow-sm hover-lift text-decoration-none text-dark">
+                <% if (s.slika && s.slika.url) { const v = s.slika.variants || {}; const sp = []; if (v.thumb) sp.push(`${v.thumb} 300w`); if (v.medium) sp.push(`${v.medium} 800w`); %><img src="<%= s.slika.url %>" <% if (sp.length > 1) { %>srcset="<%= sp.join(', ') %>" sizes="(min-width: 768px) 33vw, 100vw"<% } %> class="card-img-top product-card-img" alt="<%= s.slika.alt || s.naziv %>" loading="lazy" decoding="async"><% } %>
+                <div class="card-body">
+                  <span class="h6"><%= s.naziv %></span>
+                </div>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <%- include("../includes/components/product-row", { title: "Uz ovo ide", products: data.crossSellProducts, sectionClass: "py-5" }) %>
+  <%- include("../includes/components/product-row", { title: "Slični proizvodi", products: data.relatedProducts }) %>
+
+  <% if (data.product.povezaniPostovi && data.product.povezaniPostovi.length > 0) { %>
+    <section class="bg-white border-top border-bottom py-5">
+      <div class="container">
+        <p class="section-eyebrow">Saznajte više</p>
+        <h2 class="h3 mb-4">Iz našeg bloga</h2>
+        <div class="row g-4">
+          <% data.product.povezaniPostovi.slice(0, 4).forEach(function(post) { %>
+            <div class="col-md-3">
+              <a href="/blog/<%= post.slug %>" class="card h-100 shadow-sm hover-lift text-decoration-none text-dark">
+                <% if (post.slika && post.slika.url) { const v = post.slika.variants || {}; const sp = []; if (v.thumb) sp.push(`${v.thumb} 300w`); if (v.medium) sp.push(`${v.medium} 800w`); %><img src="<%= post.slika.url %>" <% if (sp.length > 1) { %>srcset="<%= sp.join(', ') %>" sizes="(min-width: 768px) 33vw, 100vw"<% } %> class="card-img-top product-card-img" alt="<%= post.slika.alt || post.naslov %>" loading="lazy" decoding="async"><% } %>
+                <div class="card-body">
+                  <span class="h6"><%= post.naslov %></span>
+                </div>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (data.product.faq && data.product.faq.length > 0) { %>
+    <section class="py-5">
+      <div class="container">
+        <p class="section-eyebrow justify-content-center d-flex">Pitanja</p>
+        <h2 class="h3 mb-4 text-center">Česta pitanja</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <%- include("../includes/components/faq", { faq: data.product.faq }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="bg-light border-top py-5">
+    <div class="container">
+      <p class="section-eyebrow">Utisci kupaca</p>
+      <h2 class="h3 mb-4">Šta kažu naši kupci</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <% if (data.testimonials && data.testimonials.length > 0) { %>
+            <div class="d-flex flex-column gap-3">
+              <% data.testimonials.forEach(function(t) { %>
+                <%- include("../includes/components/card-testimonial", { testimonial: t }) %>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p class="text-muted">Budite prvi koji će ostaviti utisak o ovom proizvodu.</p>
+          <% } %>
+        </div>
+        <div class="col-lg-5">
+          <%- include("../includes/components/testimonial-form", { productId: data.product.id }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include("../includes/footer") %>

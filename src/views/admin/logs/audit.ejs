@@ -1,0 +1,109 @@
+<%- include("../../includes/head") %>
+<%- include("../../includes/navigation") %>
+
+<main class="container-fluid py-4">
+  <%- include("../../includes/breadcrumbs") %>
+
+  <h1 class="h3 mb-4">Audit log</h1>
+
+  <form method="GET" action="/admin/logovi/audit" class="row g-2 mb-3 align-items-end">
+    <div class="col-auto">
+      <label class="form-label small mb-1">Pretraga</label>
+      <input type="text" name="search" value="<%= data.filters.search.value %>" class="form-control form-control-sm" placeholder="Email ili naziv akcije..." style="min-width:220px;">
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-1">Akcija</label>
+      <select name="action" class="form-select form-select-sm" style="max-width:250px;">
+        <% data.filters.action.options.forEach(function(opt) { %>
+          <option value="<%= opt.value %>" <%= opt.value === data.filters.action.value ? "selected" : "" %>><%= opt.label %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-1">Rola</label>
+      <select name="actorRole" class="form-select form-select-sm" style="max-width:180px;">
+        <% data.filters.actorRole.options.forEach(function(opt) { %>
+          <option value="<%= opt.value %>" <%= opt.value === data.filters.actorRole.value ? "selected" : "" %>><%= opt.label %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-1">Status</label>
+      <select name="success" class="form-select form-select-sm" style="max-width:150px;">
+        <% data.filters.success.options.forEach(function(opt) { %>
+          <option value="<%= opt.value %>" <%= opt.value === data.filters.success.value ? "selected" : "" %>><%= opt.label %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-1">Od datuma</label>
+      <input type="date" name="dateFrom" value="<%= data.filters.dateFrom.value %>" class="form-control form-control-sm">
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-1">Do datuma</label>
+      <input type="date" name="dateTo" value="<%= data.filters.dateTo.value %>" class="form-control form-control-sm">
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-1">Sortiranje</label>
+      <select name="sortOrder" class="form-select form-select-sm" style="max-width:170px;">
+        <option value="desc" <%= data.filters.sortOrder.value === "desc" ? "selected" : "" %>>Najnovije prvo</option>
+        <option value="asc" <%= data.filters.sortOrder.value === "asc" ? "selected" : "" %>>Najstarije prvo</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-sm btn-primary">Filtriraj</button>
+      <a href="/admin/logovi/audit" class="btn btn-sm btn-outline-secondary">Resetuj</a>
+    </div>
+  </form>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <% if (data.items.length === 0) { %>
+        <p class="text-muted p-3 mb-0">Nema zabeleženih akcija.</p>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>Vreme</th>
+                <th>Korisnik</th>
+                <th>Rola</th>
+                <th>Akcija</th>
+                <th>Entitet</th>
+                <th>Izmene</th>
+                <th>IP</th>
+                <th>Browser</th>
+                <th>Uspešno</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% data.items.forEach(function(entry) { %>
+                <tr>
+                  <td class="text-nowrap"><%= entry.vreme %></td>
+                  <td class="text-break"><%= entry.korisnik %></td>
+                  <td><%= entry.rola %></td>
+                  <td class="text-break"><%= entry.akcija %><div class="text-muted small mono"><%= entry.akcijaKod %></div></td>
+                  <td class="text-break"><%= entry.entitet %></td>
+                  <td class="text-break" style="white-space: pre-line; min-width: 200px;"><%= entry.izmene || "-" %></td>
+                  <td class="text-break"><%= entry.ip %></td>
+                  <td class="text-break text-nowrap" title="<%= entry.userAgentFull %>"><%= entry.userAgent %></td>
+                  <td>
+                    <% if (entry.uspesno === "Da") { %>
+                      <span class="badge bg-success">Da</span>
+                    <% } else { %>
+                      <span class="badge bg-danger" title="<%= entry.greska || '' %>">Ne</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <%- include("../../includes/pagination", { pagination: data.pagination }) %>
+</main>
+
+<%- include("../../includes/footer") %>

@@ -1,0 +1,68 @@
+<div class="card h-100 shadow-sm position-relative <%= group.tiers.some(function(t){ return t.najbolji; }) ? 'border-primary' : '' %>" <% if (group.tiers.length > 1) { %>data-package-group<% } %>>
+  <% const activeTier = group.tiers.find(function(t) { return t.id === group.defaultTierId; }); %>
+  <% if (activeTier.slika && activeTier.slika.url) {
+       const v = activeTier.slika.variants || {};
+       const srcsetParts = [];
+       if (v.thumb) srcsetParts.push(`${v.thumb} 300w`);
+       if (v.medium) srcsetParts.push(`${v.medium} 800w`);
+  %>
+    <img
+      src="<%= activeTier.slika.url %>"
+      <% if (srcsetParts.length > 1) { %>srcset="<%= srcsetParts.join(', ') %>" sizes="(min-width: 768px) 33vw, 100vw"<% } %>
+      class="card-img-top package-card-img" alt="<%= activeTier.slika.alt || group.naslov %>" loading="lazy" decoding="async">
+  <% } %>
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+      <h3 class="h5 mb-0">
+        <a href="/paketi/<%= activeTier.slug %>" class="text-decoration-none text-dark stretched-link" data-tier-link-target><%= group.naslov %></a>
+      </h3>
+      <span class="badge <%= activeTier.najbolji ? 'text-bg-warning' : 'text-bg-secondary' %> flex-shrink-0" data-tier-badge-target><%= activeTier.oznaka || (activeTier.najbolji ? "Najbolja vrednost" : "") %></span>
+    </div>
+
+    <p class="text-muted small" data-tier-desc-target><%= activeTier.kratakOpis %></p>
+
+    <% if (group.tiers.length === 1 && activeTier.stavke && activeTier.stavke.length > 0) { %>
+      <ul class="list-unstyled small mb-3">
+        <% activeTier.stavke.forEach(function(s) { %><li><i class="bi bi-check2 text-primary me-1"></i><%= s %></li><% }) %>
+      </ul>
+    <% } %>
+
+    <% if (group.tiers.length > 1) { %>
+      <div class="tier-toggle mb-3 position-relative" style="z-index: 2;">
+        <% group.tiers.forEach(function(tier) { %>
+          <a
+            href="/paketi/<%= tier.slug %>"
+            class="tier-pill <%= tier.id === group.defaultTierId ? 'active' : '' %>"
+            data-tier-button
+            data-tier-id="<%= tier.id %>"
+            data-tier-price="<%= tier.cena %>"
+            data-tier-price-eur="<%= tier.cenaEur ? '(' + tier.cenaEur + ')' : '' %>"
+            data-tier-old-price="<%= tier.staraCena || '' %>"
+            data-tier-badge="<%= tier.oznaka || (tier.najbolji ? 'Najbolja vrednost' : '') %>"
+            data-tier-badge-class="<%= tier.najbolji ? 'text-bg-warning' : 'text-bg-secondary' %>"
+            data-tier-desc="<%= tier.kratakOpis %>"
+            data-tier-savings="<%= tier.ustedaProcenat ? ('Ušteda ' + tier.ustedaProcenat + '%') : '' %>"
+            data-tier-href="/paketi/<%= tier.slug %>"
+          ><%= sessionsLabel(tier.brojSeansi) %></a>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <% if (group.trajanjePoSeansi) { %>
+      <div class="small text-muted mb-2"><%= group.trajanjePoSeansi %> min po seansi</div>
+    <% } %>
+
+    <div class="d-flex align-items-baseline gap-2 mt-auto pt-2 border-top">
+      <strong class="text-primary-emphasis" data-tier-price-target><%= activeTier.cena %></strong>
+      <span class="text-muted small price-mono" data-tier-price-eur-target><%= activeTier.cenaEur ? '(' + activeTier.cenaEur + ')' : '' %></span>
+      <span class="text-muted text-decoration-line-through small" data-tier-old-price-target><%= activeTier.staraCena || '' %></span>
+      <% if (activeTier.ustedaProcenat) { %>
+        <span class="ms-auto small fw-bold text-success" data-tier-savings-target>Ušteda <%= activeTier.ustedaProcenat %>%</span>
+      <% } else { %>
+        <span class="ms-auto small fw-bold text-success" data-tier-savings-target></span>
+      <% } %>
+    </div>
+
+    <a href="/paketi/<%= activeTier.slug %>" class="btn btn-primary rounded-pill mt-3 position-relative" style="z-index: 2;" data-tier-cta-target>Zakaži paket</a>
+  </div>
+</div>

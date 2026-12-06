@@ -1,0 +1,18 @@
+<%# data / features come from the including page (landing/home.ejs) %>
+<!-- About -->
+<% if (data.intro && (data.intro.lead || data.intro.who || data.intro.closing)) { %>
+  <section class="bg-white border-top border-bottom py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <p class="section-eyebrow">O nama</p>
+          <h2 class="h3 mb-4"><%= data.intro.title %></h2>
+          <% if (data.intro.lead) { %><p class="text-muted"><%= data.intro.lead %></p><% } %>
+          <% if (data.intro.who) { %><p class="text-muted"><%= data.intro.who %></p><% } %>
+          <% if (data.intro.closing) { %><p class="text-muted mb-0"><%= data.intro.closing %></p><% } %>
+        </div>
+      </div>
+      <% if (features.booking && data.intro.packages) { %><p class="text-muted mt-4 mb-0"><%= data.intro.packages %></p><% } %>
+    </div>
+  </section>
+<% } %>

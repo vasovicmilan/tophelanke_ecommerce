@@ -1,0 +1,45 @@
+<%- include("../includes/head") %>
+<%- include("../includes/navigation") %>
+
+<header class="position-relative text-white hero-section">
+  <% if (data.hero.image) {
+       const heroVariants = data.hero.imageVariants || {};
+       const heroSrcsetParts = [];
+       if (heroVariants.thumb) heroSrcsetParts.push(`${heroVariants.thumb} 300w`);
+       if (heroVariants.medium) heroSrcsetParts.push(`${heroVariants.medium} 800w`);
+       if (heroVariants.original) heroSrcsetParts.push(`${heroVariants.original} 1600w`);
+  %>
+    <img
+      src="<%= data.hero.image %>"
+      <% if (heroSrcsetParts.length > 1) { %>srcset="<%= heroSrcsetParts.join(', ') %>" sizes="100vw"<% } %>
+      alt="<%= data.hero.imageAlt || '' %>"
+      class="hero-bg-image"
+      fetchpriority="high"
+    >
+    <div class="hero-overlay"></div>
+  <% } %>
+  <div class="container hero-inner position-relative">
+    <div class="row align-items-center hero-inner">
+      <div class="col-lg-7 py-5">
+        <p class="section-eyebrow section-eyebrow-light"><%= data.hero.eyebrow %></p>
+        <h1 class="display-4 fw-bold mb-3"><%= data.hero.title %></h1>
+        <p class="lead mb-4"><%= data.hero.subtitle %></p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="<%= data.hero.ctaUrl %>" class="btn btn-primary btn-lg rounded-pill px-4"><%= data.hero.ctaLabel %></a>
+          <a href="<%= data.hero.secondaryCtaUrl %>" class="btn btn-outline-light btn-lg rounded-pill px-4"><%= data.hero.secondaryCtaLabel %></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <%- include("../includes/flash-messages") %>
+
+  <% data.sections.forEach(function(section) { %>
+    <%- include("sections/" + section) %>
+  <% }) %>
+
+</main>
+
+<%- include("../includes/footer") %>

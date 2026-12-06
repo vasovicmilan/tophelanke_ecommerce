@@ -1,0 +1,29 @@
+<%- include("../includes/head") %>
+<%- include("../includes/navigation") %>
+
+<main class="container py-5">
+  <%- include("../includes/breadcrumbs") %>
+  <%- include("../includes/flash-messages") %>
+
+  <%- include("../includes/components/booking-progress", { step: 1 }) %>
+
+  <h1 class="h3 mb-4"><%= data.service.naziv %></h1>
+
+  <div class="row g-3">
+    <% (data.service.varijante || []).forEach(function(variant) { %>
+      <div class="col-md-4">
+        <div class="card h-100 <%= variant.najbolji ? 'border-primary' : '' %>">
+          <div class="card-body text-center d-flex flex-column">
+            <% if (variant.oznaka) { %><span class="badge bg-primary mb-2 align-self-center"><%= variant.oznaka %></span><% } %>
+            <h2 class="h5"><%= variant.naziv %></h2>
+            <p class="text-muted small mono"><%= variant.trajanje %> min</p>
+            <p class="h4 flex-grow-1 price-mono"><%= variant.cena %><%- include("../includes/components/price-eur", { eur: variant.cenaEur, oldEur: variant.staraCenaEur }) %></p>
+            <a href="<%= data.nextUrl %>?servicePackageId=<%= variant.id %><% if (data.preselectedEmployeeId) { %>&employeeId=<%= data.preselectedEmployeeId %><% } %>" class="btn btn-primary w-100">Izaberi</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<%- include("../includes/footer") %>

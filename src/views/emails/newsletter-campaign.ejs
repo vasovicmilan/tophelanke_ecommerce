@@ -1,0 +1,11 @@
+<%- include("_layout", {
+  title: campaign.subject || "Novosti",
+  eyebrow: "Newsletter",
+  preheader: campaign.subject || "",
+  body: `
+    ${campaign.body || ""}
+    <p style="font-size:12px; color:#b4a5a6; line-height:1.6; margin:28px 0 0; text-align:center;">
+      Ne želite više da primate ove poruke? <a href="${unsubscribeUrl}" style="color:#331d20;">Odjavite se ovde</a>.
+    </p>
+  `
+}) %>

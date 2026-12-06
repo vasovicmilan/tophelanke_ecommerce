@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="<%= typeof csrfTokenSoft !== 'undefined' ? csrfTokenSoft : (typeof csrfToken !== 'undefined' ? csrfToken : '') %>">
+
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : (typeof business !== 'undefined' ? business.name : '') %></title>
+  <meta name="description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : (typeof business !== 'undefined' ? business.name : '') %>">
+  <% if (typeof seo !== 'undefined' && seo) { %>
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <meta name="robots" content="<%= seo.robots || 'index, follow' %>">
+    <% if (seo.og) { %>
+      <meta property="og:title" content="<%= seo.og.title %>">
+      <meta property="og:description" content="<%= seo.og.description %>">
+      <meta property="og:type" content="<%= seo.og.type || 'website' %>">
+      <meta property="og:url" content="<%= seo.og.url %>">
+      <meta property="og:locale" content="sr_RS">
+      <% if (seo.og.image) { %><meta property="og:image" content="<%= seo.og.image %>"><% } %>
+      <% if (seo.og.site_name) { %><meta property="og:site_name" content="<%= seo.og.site_name %>"><% } %>
+    <% } %>
+    <% if (seo.twitter) { %>
+      <meta name="twitter:card" content="<%= seo.twitter.card || 'summary' %>">
+      <meta name="twitter:title" content="<%= seo.twitter.title %>">
+      <meta name="twitter:description" content="<%= seo.twitter.description %>">
+      <% if (seo.twitter.image) { %><meta name="twitter:image" content="<%= seo.twitter.image %>"><% } %>
+    <% } %>
+  <% } %>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#2f1e20">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking first paint (display=swap shows text immediately in the fallback font) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+  <% if (typeof iconsInlineCss !== 'undefined' && iconsInlineCss) { %>
+    <style><%- iconsInlineCss %></style>
+  <% } else { %>
+    <link href="/css/bootstrap-icons.subset.css?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '' %>" rel="stylesheet">
+  <% } %>
+  <link href="/css/bootstrap.custom.min.css?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '' %>" rel="stylesheet">
+  <link href="/css/app.min.css?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '' %>" rel="stylesheet">
+  <script>
+    /* progressive scroll-reveal: hide [data-reveal] only when JS runs; main.js takes over, and a
+       safety timeout un-hides everything if main.js never initialises (blocked/failed script) */
+    (function (d) {
+      if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+      d.documentElement.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.__revealInit) d.documentElement.classList.remove("reveal-ready"); }, 4000);
+    })(document);
+  </script>
+  <script>window.__currencySymbol = <%- jsonForScript(typeof currencySymbol !== 'undefined' ? currencySymbol : 'RSD') %>;</script>
+
+  <script type="application/ld+json"><%- jsonForScript(typeof orgJsonLd !== 'undefined' ? orgJsonLd : {}) %></script>
+  <% if (typeof seo !== 'undefined' && seo && Array.isArray(seo.jsonLd)) { %>
+    <% seo.jsonLd.forEach(function(block) { %>
+      <script type="application/ld+json"><%- jsonForScript(block) %></script>
+    <% }) %>
+  <% } %>
+</head>
+<body class="d-flex flex-column min-vh-100">

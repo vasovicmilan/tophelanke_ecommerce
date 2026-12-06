@@ -1,0 +1,240 @@
+[
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000000"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-re72-1",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-re72-1",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000001"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-teksas-print",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-teksas-print",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000002"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-pucka-v-izrez",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-pucka-v-izrez",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000003"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-re72-3",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-re72-3",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000004"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-hurem",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-hurem",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000005"
+    },
+    "sourcePath": "/prodavnica/artikal/fitness-kompletic",
+    "type": "redirect",
+    "target": "/prodavnica/fitness-kompletic",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000006"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-r8005-2",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-r8005-2",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000007"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-pucka",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-pucka",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000008"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-ml-5111",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-ml-5111",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000009"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-j2811",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-j2811",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000010"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-ms2159-13",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-ms2159-13",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000011"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-5246",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-5246",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000012"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-1706",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-1706",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0000000000000000000013"
+    },
+    "sourcePath": "/prodavnica/artikal/helanke-9035",
+    "type": "redirect",
+    "target": "/prodavnica/helanke-9035",
+    "note": "migracija sa starog sajta",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T12:00:00.000Z"
+    },
+    "__v": 0
+  }
+]
