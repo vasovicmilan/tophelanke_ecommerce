@@ -1,0 +1,21 @@
+{
+  "_comment": "Brand of THIS installation, used by the tutorial pipeline only (cover images, texts typed into forms during recording). Change these values - never hard-code a brand name or colour in scripts/ or flows/.",
+  "name": "TopHelanke",
+  "refCode": "tophelanke",
+  "aboutIntro": "je online prodavnica ženske garderobe: helanke, trenerke i dodaci za svaki dan.",
+  "cover": {
+    "text": "#2f1e20",
+    "bgFrom": "#fbf6f3",
+    "bgTo": "#f4e7e1",
+    "kickerText": "#4a2c30",
+    "kickerBg": "#f4e7e1",
+    "kickerBorder": "#e2c3c0",
+    "accent": "#b56d72",
+    "accentRgb": "181,109,114",
+    "muted": "#716162",
+    "shadowRgb": "47,30,32",
+    "frameBorder": "#e6d3cf",
+    "barBg": "#f1e3de",
+    "barDot": "#d9bfb9"
+  }
+}

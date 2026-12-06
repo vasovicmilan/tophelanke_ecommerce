@@ -1,0 +1,132 @@
+{
+  "title": {
+    "sr": "Kupovina bez naloga (gost)",
+    "en": "Buying without an account (guest)"
+  },
+  "intro": {
+    "sr": "Klijent kupuje bez ikakve registracije: bira proizvod u prodavnici, upisuje podatke na naplati, a sistem sam pravi nalog u pozadini. Pokazane su dve kupovine (druga sa kuponom) - svaka sa novim gostom, pa se automatsko pravljenje naloga dešava oba puta.",
+    "en": "A customer buys with no registration at all: picks a product in the shop, enters their details at checkout and the system creates an account in the background. Two purchases are shown (the second with a coupon) - each with a new guest, so the automatic account creation happens both times."
+  },
+  "steps": {
+    "otvaranje-prvog-proizvoda": {
+      "heading": {
+        "sr": "Izbor prvog proizvoda",
+        "en": "Choosing the first product"
+      },
+      "sr": "U listi proizvoda {kliknemo} na prvi proizvod.",
+      "en": "In the product list we {click} the first product."
+    },
+    "dodavanje-u-korpu-1": {
+      "heading": {
+        "sr": "Dodavanje u korpu",
+        "en": "Add to cart"
+      },
+      "sr": "{Kliknemo} „Dodaj u korpu“ - sistem odmah otvara korpu.",
+      "en": "We {click} “Dodaj u korpu” - the system opens the cart straight away."
+    },
+    "prelazak-na-naplatu-1": {
+      "heading": {
+        "sr": "Prelazak na naplatu",
+        "en": "Go to checkout"
+      },
+      "sr": "U korpi {kliknemo} „Nastavi na naplatu“. Nismo prijavljeni - sistem to naglašava i objašnjava da će nalog biti napravljen automatski.",
+      "en": "In the cart we {click} “Nastavi na naplatu”. We are not logged in - the system points that out and explains that an account will be created automatically."
+    },
+    "potvrda-porudzbine-1": {
+      "heading": {
+        "sr": "Potvrda porudžbine",
+        "en": "Confirm the order"
+      },
+      "sr": "{Kliknemo} „Potvrdi porudžbinu“.",
+      "en": "We {click} “Potvrdi porudžbinu”."
+    },
+    "email-potvrde-1": {
+      "heading": {
+        "sr": "Potvrda putem linka",
+        "en": "Confirm via the link"
+      },
+      "sr": "Link iz email poruke finalizuje porudžbinu (ovde simulirano direktnim otvaranjem linka).",
+      "en": "The link from the confirmation email finalizes the order (simulated here by opening the link directly)."
+    },
+    "otvaranje-drugog-proizvoda": {
+      "heading": {
+        "sr": "Izbor drugog proizvoda",
+        "en": "Choosing the second product"
+      },
+      "sr": "Za drugu kupovinu ponovo {kliknemo} „Prodavnica“ i biramo drugi proizvod iz liste.",
+      "en": "For the second purchase we {click} “Prodavnica” again and pick the second product from the list."
+    },
+    "dodavanje-u-korpu-2": {
+      "heading": {
+        "sr": "Dodavanje u korpu",
+        "en": "Add to cart"
+      },
+      "sr": "{Kliknemo} „Dodaj u korpu“ - sistem otvara korpu.",
+      "en": "We {click} “Dodaj u korpu” - the system opens the cart."
+    },
+    "prelazak-na-naplatu-2": {
+      "heading": {
+        "sr": "Prelazak na naplatu",
+        "en": "Go to checkout"
+      },
+      "sr": "U korpi {kliknemo} „Nastavi na naplatu“.",
+      "en": "In the cart we {click} “Nastavi na naplatu”."
+    },
+    "primena-kupona-2": {
+      "heading": {
+        "sr": "Primena kupona",
+        "en": "Apply the coupon"
+      },
+      "sr": "Upisujemo kod kupona i {kliknemo} dugme za primenu - odmah se vidi umanjen iznos.",
+      "en": "We type the coupon code and {click} the apply button - the reduced amount shows immediately."
+    },
+    "potvrda-porudzbine-2": {
+      "heading": {
+        "sr": "Potvrda porudžbine",
+        "en": "Confirm the order"
+      },
+      "sr": "{Kliknemo} „Potvrdi porudžbinu“.",
+      "en": "We {click} “Potvrdi porudžbinu”."
+    },
+    "email-potvrde-2": {
+      "heading": {
+        "sr": "Potvrda putem linka",
+        "en": "Confirm via the link"
+      },
+      "sr": "Link iz email poruke finalizuje i drugu porudžbinu.",
+      "en": "The email link finalizes the second order as well."
+    },
+    "unos-podataka-kao-gost-1": {
+      "heading": {
+        "sr": "Podaci gosta",
+        "en": "Guest details"
+      },
+      "sr": "Ništa nije unapred popunjeno - upisujemo ime, prezime, email, telefon i adresu dostave.",
+      "en": "Nothing is pre-filled - we type the first name, last name, email, phone and delivery address."
+    },
+    "nalog-automatski-kreiran-1": {
+      "heading": {
+        "sr": "Nalog je automatski napravljen",
+        "en": "Account created automatically"
+      },
+      "sr": "U pozadini je sistem napravio pravi korisnički nalog za ovaj email - klijent to nije morao da traži.",
+      "en": "In the background the system has created a real user account for this email - the customer did not have to ask for it."
+    },
+    "unos-podataka-kao-gost-2": {
+      "heading": {
+        "sr": "Podaci drugog gosta",
+        "en": "Second guest's details"
+      },
+      "sr": "Drugi gost, drugi email - upisujemo sve podatke ispočetka.",
+      "en": "A second guest with a different email - again we type all the details from scratch."
+    },
+    "nalog-automatski-kreiran-2": {
+      "heading": {
+        "sr": "Nalog je automatski napravljen",
+        "en": "Account created automatically"
+      },
+      "sr": "I za drugi email sistem sam pravi nalog.",
+      "en": "For the second email the system creates an account on its own too."
+    }
+  }
+}

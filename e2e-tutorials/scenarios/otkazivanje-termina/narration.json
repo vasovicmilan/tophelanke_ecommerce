@@ -1,0 +1,36 @@
+{
+  "title": {
+    "sr": "Otkazivanje termina",
+    "en": "Cancelling an appointment"
+  },
+  "intro": {
+    "sr": "Klijent sam pregleda i otkazuje svoj budući termin iz naloga, bez poziva ili poruke salonu: meni naloga, „Moji termini“, termin iz liste, „Otkaži termin“.",
+    "en": "A customer views and cancels their own upcoming appointment from their account, without calling or messaging the salon: account menu, “Moji termini”, the appointment from the list, “Otkaži termin”."
+  },
+  "steps": {
+    "pregled-termina": {
+      "heading": {
+        "sr": "Lista termina",
+        "en": "The appointment list"
+      },
+      "sr": "U „Moji termini“ vidimo listu zakazanih termina.",
+      "en": "“Moji termini” shows the list of booked appointments."
+    },
+    "otvaranje-detalja-termina": {
+      "heading": {
+        "sr": "Detalji termina",
+        "en": "Appointment details"
+      },
+      "sr": "{Kliknemo} termin u listi. Dugme za otkazivanje je vidljivo jer je termin dovoljno daleko u budućnosti.",
+      "en": "We {click} the appointment in the list. The cancel button is visible because the appointment is far enough in the future."
+    },
+    "otkazivanje-termina": {
+      "heading": {
+        "sr": "Otkazivanje",
+        "en": "Cancelling"
+      },
+      "sr": "{Kliknemo} „Otkaži termin“, potvrđujemo u prozoru i termin je otkazan.",
+      "en": "We {click} “Otkaži termin”, confirm in the dialog and the appointment is cancelled."
+    }
+  }
+}

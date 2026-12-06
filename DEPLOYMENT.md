@@ -64,3 +64,7 @@ Cron za `npm run backup:daily` (potrebni `mongodump` i `BACKUP_DIR`). Bar jednom
 ```bash
 npm install && npm run build:css && npm run build:icons && pm2 restart tophelanke-shop
 ```
+
+## Video uputstva
+
+(`/uputstva`): snimaju se i objavljuju na razvojnoj mašini (`npm run tutorials:all`), a gotovi fajlovi se kopiraju u `storage/tutorials` na serveru ili u folder iz `TUTORIALS_DIR`. Folder mora biti van `src/public` i ne ulazi u git. Bez njega stranica radi, samo su kartice označene kao nedostupne. Snimaju se uvek svi scenariji, a sajt prikazuje samo uputstva za module uključene u `ENABLED_MODULES` (`e2e-tutorials/audience.json` -> `modules`). Brend korica je u `e2e-tutorials/brand.json`.

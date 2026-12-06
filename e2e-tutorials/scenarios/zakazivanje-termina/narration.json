@@ -1,0 +1,116 @@
+{
+  "title": {
+    "sr": "Zakazivanje termina",
+    "en": "Booking an appointment"
+  },
+  "intro": {
+    "sr": "Kompletan tok zakazivanja: klijent se registruje, preko dugmeta „Zakažite termin“ bira uslugu, datum i vreme i potvrđuje, a zatim administrator potvrđuje i završava termin. Svaki klik je pokazan, na oba kraja.",
+    "en": "The full booking flow: the customer registers, picks a service, date and time via the “Zakažite termin” button and confirms, then an admin confirms and completes the appointment. Every click is shown, on both sides."
+  },
+  "steps": {
+    "otvaranje-stranice-usluge": {
+      "heading": {
+        "sr": "Izbor usluge",
+        "en": "Choosing a service"
+      },
+      "sr": "U listi usluga {kliknemo} na izabrani tretman. Na njegovoj stranici vidimo opis i varijante (trajanje i cenu).",
+      "en": "In the list of services we {click} the treatment we want. Its page shows the description and the variants (duration and price)."
+    },
+    "izbor-varijante-usluge": {
+      "heading": {
+        "sr": "Izbor varijante",
+        "en": "Choosing a variant"
+      },
+      "sr": "{Kliknemo} „Zakaži“ na željenoj varijanti i prelazimo na izbor termina.",
+      "en": "We {click} “Zakaži” on the variant we want and move on to choosing a time."
+    },
+    "izbor-datuma": {
+      "heading": {
+        "sr": "Izbor datuma",
+        "en": "Choosing a date"
+      },
+      "sr": "Biramo datum - polje je istaknuto. Sistem prikazuje slobodne termine za taj dan, na osnovu radnog vremena zaposlenih.",
+      "en": "We choose a date - the field is highlighted. The system shows the free slots for that day, based on the employees' working hours."
+    },
+    "izbor-termina": {
+      "heading": {
+        "sr": "Izbor termina",
+        "en": "Choosing a time slot"
+      },
+      "sr": "{Kliknemo} željeno vreme.",
+      "en": "We {click} the time we want."
+    },
+    "unos-kontakt-podataka": {
+      "heading": {
+        "sr": "Unos kontakt podataka",
+        "en": "Enter contact details"
+      },
+      "sr": "Upisujemo broj telefona za kontakt pre potvrde zakazivanja.",
+      "en": "We type a contact phone number before confirming the booking."
+    },
+    "potvrda-zakazivanja": {
+      "heading": {
+        "sr": "Potvrda zakazivanja",
+        "en": "Confirm the booking"
+      },
+      "sr": "{Kliknemo} „Potvrdi zakazivanje“. Termin se pravi u statusu „na čekanju“ dok ga administrator ne potvrdi.",
+      "en": "We {click} “Potvrdi zakazivanje”. The appointment is created as “pending” until an admin confirms it."
+    },
+    "admin-termini-otvara-meni": {
+      "heading": {
+        "sr": "Otvaranje menija „Zakazivanje“",
+        "en": "Open the “Zakazivanje” menu"
+      },
+      "sr": "Administrator {kliknemo} na grupu „Zakazivanje“ u admin meniju, gde vidi dostupne stavke.",
+      "en": "The admin {click}s the “Zakazivanje” group in the admin menu to see its items.",
+      "mobile": {
+        "sr": "Admin panel ima sopstveni meni iza dugmeta sa tri crtice. Administrator ga otvara i bira grupu „Zakazivanje“.",
+        "en": "The admin panel has its own menu behind a three-line button. The admin opens it and chooses the “Zakazivanje” group."
+      }
+    },
+    "admin-termini-bira-stavku": {
+      "heading": {
+        "sr": "Otvaranje liste termina",
+        "en": "Open the appointment list"
+      },
+      "sr": "Administrator bira „Termini“ - otvara se lista svih termina.",
+      "en": "The admin chooses “Termini” - the list of all appointments opens."
+    },
+    "admin-termini-pretraga": {
+      "heading": {
+        "sr": "Pretraga termina",
+        "en": "Search for the appointment"
+      },
+      "sr": "Administrator pretražuje listu po email adresi klijenta da bi brzo našao novi termin.",
+      "en": "The admin searches the list by the customer's email to find the new appointment quickly."
+    },
+    "admin-termini-otvaranje-rezultata": {
+      "heading": {
+        "sr": "Otvaranje termina iz rezultata",
+        "en": "Open the appointment from the results"
+      },
+      "sr": "Administrator otvara detalje termina ikonicom u redu tabele.",
+      "en": "The admin opens the appointment's details with the icon in the table row.",
+      "mobile": {
+        "sr": "Na telefonu se tabela pomera u stranu - administrator dodiruje ikonicu za detalje na kraju reda.",
+        "en": "On a phone the table scrolls sideways - the admin taps the details icon at the end of the row."
+      }
+    },
+    "admin-potvrdjuje-termin": {
+      "heading": {
+        "sr": "Admin potvrđuje termin",
+        "en": "Admin confirms the appointment"
+      },
+      "sr": "Administrator potvrđuje termin. Klijent tek sada ima siguran, potvrđen termin u kalendaru.",
+      "en": "The admin confirms the appointment. Only now does the customer have a firm, confirmed slot in the calendar."
+    },
+    "admin-zavrsava-termin": {
+      "heading": {
+        "sr": "Admin završava termin",
+        "en": "Admin completes the appointment"
+      },
+      "sr": "Nakon što je usluga stvarno pružena, administrator označava termin kao završen. Tada se, ako je uključen partner/zaposleni sa provizijom, ona i obračunava.",
+      "en": "Once the service has really been provided, the admin marks the appointment as completed. That is also when a partner's/employee's commission, if any, is calculated."
+    }
+  }
+}
