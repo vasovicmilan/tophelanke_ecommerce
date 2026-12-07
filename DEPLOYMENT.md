@@ -57,6 +57,15 @@ Dodati `listen 443 ssl` i sertifikate (certbot).
 5. Proveriti `/sitemap.xml`, `/robots.txt`, `/llms.txt` i probni email (porudžbina, kontakt forma).
 6. Google prijava: u Google konzoli dodati `https://tophelanke.com/prijava/google/callback`.
 
+## Bezbednost (isto kao Estetik Lab)
+- **Jedna instanca, `pm2` u fork režimu (bez `-i`).** Brojači rate limitera i keševi podešavanja su u memoriji procesa.
+- **Aplikacija sluša lokalno:** `BIND_HOST=127.0.0.1`, a `TRUST_PROXY_HOPS` prema lancu Cloudflare/nginx (vidi `.env.example`).
+- **CSP bez `unsafe-inline`** za skripte i stilove: u šablonima i skriptama nema `style="..."`, `<style>`, inline `<script>` ni `onclick`. Test `test/unit/views/no-inline-code.test.js` to čuva. Ako se posle deploy-a nešto blokira (konzola pregledača kaže šta), privremeno `CSP_ALLOW_INLINE_STYLES=true` ili `CSP_ALLOW_INLINE_SCRIPTS=true` i restart, pa javi šta je ostalo.
+- **Dvostepena provera za admin naloge (TOTP)** je uključena podrazumevano (`ADMIN_2FA_REQUIRED`). Prvi admin je uključuje pri prvoj prijavi. Brojač pogrešnih kodova je u bazi (5 grešaka = 15 min zaključavanja). Izgubljen telefon: drugi admin resetuje u detaljima korisnika, ili `npm run admin:reset-2fa -- email`.
+- **Lozinke:** minimalna jačina se proverava pri registraciji i promeni.
+- **Posle ažuriranja koda** uvek `npm run build:css` (`app.min.css` nije u gitu).
+- **Zavisnosti:** povremeno `npm audit --omit=dev`.
+
 ## 6. Bekap
 Cron za `npm run backup:daily` (potrebni `mongodump` i `BACKUP_DIR`). Bar jednom probati vraćanje.
 

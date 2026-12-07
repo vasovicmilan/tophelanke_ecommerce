@@ -152,6 +152,22 @@ const UserSchema = new Schema(
       type: Date,
       default: null,
     },
+
+    // Dvostepena provera (TOTP) - obavezna za naloge sa pristupom admin panelu, vidi
+    // services/two-factor.service.js. Tajna je šifrovana (AES, crypto.service.js), a kodovi
+    // za oporavak se čuvaju samo kao SHA-256 heš; ni jedno ni drugo se ne vraća iz upita
+    // osim kad ih servis izričito traži.
+    twoFactor: {
+      enabled: { type: Boolean, default: false },
+      secret: { type: String, select: false },
+      recoveryCodes: { type: [String], select: false, default: undefined },
+      lastStep: { type: Number, select: false, default: undefined },
+      // Zaštita od pogađanja koda: broj uzastopnih pogrešnih kodova i do kada je nalog zaključan.
+      // Čuva se u bazi (a ne u memoriji procesa) da važi za sve PM2 procese i preživi restart.
+      failedAttempts: { type: Number, select: false, default: undefined },
+      lockedUntil: { type: Date, select: false, default: undefined },
+      confirmedAt: { type: Date, default: null },
+    },
   },
   { timestamps: true }
 );

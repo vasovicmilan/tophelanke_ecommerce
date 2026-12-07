@@ -1,5 +1,5 @@
 <a href="/prodavnica/<%= product.slug %>" class="card product-card h-100 text-decoration-none text-dark hover-lift">
-  <div class="position-relative product-card-media" style="overflow:hidden;min-width:0;">
+  <div class="position-relative product-card-media ovf-hidden mnw-0">
     <% if (product.slika && product.slika.url) {
          const v = product.slika.variants || {};
          const srcsetParts = [];
@@ -9,9 +9,9 @@
       <img
         src="<%= product.slika.url %>"
         <% if (srcsetParts.length > 1) { %>srcset="<%= srcsetParts.join(', ') %>" sizes="(min-width: 1200px) 25vw, (min-width: 992px) 33vw, 50vw"<% } %>
-        style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;" class="product-card-img <%= (product.naStanju || product.poNarudzbini) ? '' : 'is-sold-out' %>" alt="<%= product.slika.alt || product.naziv %>" loading="lazy" decoding="async">
+ class="product-card-img <%= (product.naStanju || product.poNarudzbini) ? '' : 'is-sold-out' %> img-contain-square" alt="<%= product.slika.alt || product.naziv %>" loading="lazy" decoding="async">
     <% } else { %>
-      <img src="/images/site/product-placeholder.svg" width="800" height="800" style="display:block;width:100%;height:auto;aspect-ratio:1/1;" class="product-card-img" alt="Fotografija uskoro" loading="lazy">
+      <img src="/images/site/product-placeholder.svg" width="800" height="800" class="product-card-img img-contain-square" alt="Fotografija uskoro" loading="lazy">
     <% } %>
     <% if (product.oznaka) { %>
       <span class="position-absolute top-0 start-0 m-2 badge <%= product.oznakaRaw === 'sale' ? 'bg-danger' : 'bg-primary' %>"><%= product.oznaka %></span>
