@@ -54,7 +54,15 @@
                 <td><%= p.awardedCount %></td>
                 <td><%= p.remaining == null ? "∞" : p.remaining %></td>
                 <td><input form="prize-<%= p.id %>" type="number" name="validDays" min="1" max="365" step="1" value="<%= p.validDays %>" class="form-control form-control-sm" required></td>
-                <td><input form="prize-<%= p.id %>" type="checkbox" name="isActive" value="true" class="form-check-input" <%= p.isActive ? "checked" : "" %> <%= p.isFallback ? "onclick=\"return false\"" : "" %>></td>
+                <td>
+                  <% if (p.isFallback) { %>
+                    <%# rezervna nagrada mora ostati aktivna: polje je zaključano (disabled), a vrednost ide kroz skriveno polje %>
+                    <input form="prize-<%= p.id %>" type="hidden" name="isActive" value="true">
+                    <input type="checkbox" class="form-check-input" checked disabled aria-label="Rezervna nagrada je uvek aktivna">
+                  <% } else { %>
+                    <input form="prize-<%= p.id %>" type="checkbox" name="isActive" value="true" class="form-check-input" <%= p.isActive ? "checked" : "" %>>
+                  <% } %>
+                </td>
                 <td class="text-nowrap">
                   <button form="prize-<%= p.id %>" type="submit" class="btn btn-sm btn-primary">Sačuvaj</button>
                   <a href="/admin/tocak/nagrade/<%= p.id %>/izmena" class="btn btn-sm btn-outline-secondary">Izmeni</a>

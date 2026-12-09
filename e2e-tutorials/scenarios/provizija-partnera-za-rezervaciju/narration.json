@@ -29,8 +29,8 @@
         "sr": "Izbor usluge",
         "en": "Choosing a service"
       },
-      "sr": "U listi usluga {kliknemo} na izabrani tretman. Na njegovoj stranici vidimo opis i varijante (trajanje i cenu).",
-      "en": "In the list of services we {click} the treatment we want. Its page shows the description and the variants (duration and price)."
+      "sr": "U listi usluga {kliknemo} na izabranu uslugu. Na njegovoj stranici vidimo opis i varijante (trajanje i cenu).",
+      "en": "In the list of services we {click} the service we want. Its page shows the description and the variants (duration and price)."
     },
     "unos-podataka-i-kupona": {
       "heading": {

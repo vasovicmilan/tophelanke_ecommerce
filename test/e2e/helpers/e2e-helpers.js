@@ -20,6 +20,38 @@ import { getZonedComponents } from "../../../src/utils/date.time.util.js";
 
 const PASSWORD = "Lozinka1234";
 
+// Set by playwright.tutorials.config.js: seeded records are on screen in tutorial videos, so they
+// get readable names and pictures. The regular e2e suite keeps its "E2E Test ..." data.
+const DEMO = () => process.env.TUTORIAL_DEMO === "1";
+const DEMO_CATALOG = {
+  service: [
+    ["Savet o veličini", "Merenje i izbor prave veličine uz savet.", "usluga-velicina"],
+    ["Stilizovanje garderobe", "Kombinacije koje se nose svaki dan.", "usluga-stilizovanje"],
+    ["Izbor outfita za priliku", "Pomoć pri izboru kompleta za posebnu priliku.", "usluga-probanje"],
+    ["Izbor fitness kompleta", "Komplet za trening prema figuri i vrsti treninga.", "usluga-fitness"],
+  ],
+  product: [
+    ["Helanke visokog struka", "Elastične helanke koje oblikuju figuru.", "proizvod-helanke"],
+    ["Farmerice širokog kroja", "Udobne farmerice visokog struka.", "proizvod-farmerice"],
+    ["Fitness komplet top i helanke", "Komplet za trening u kojem je lako kretati se.", "proizvod-komplet"],
+    ["Majica kratkih rukava", "Lagana majica za svaki dan.", "proizvod-majica"],
+  ],
+  package: [["Paket savetovanja", "Tri savetovanja po povoljnijoj ceni.", "paket"]],
+};
+
+const demoImage = (key, alt) => ({ img: `/images/demo/${key}-medium.webp`, imgDesc: alt });
+
+// first unused name from the catalog; when all are taken, "<name> 2", "<name> 3", ...
+async function pickDemo(Model, kind) {
+  const list = DEMO_CATALOG[kind];
+  for (let round = 1; ; round += 1) {
+    for (const [base, description, key] of list) {
+      const name = round === 1 ? base : `${base} ${round}`;
+      if (!(await Model.exists({ name }))) return { name, description, image: demoImage(key, base) };
+    }
+  }
+}
+
 /**
  * Accepts the cookie-consent banner (see includes/components/cookie-consent.ejs)
  * if it's showing. Best-effort and non-blocking: the banner is a bottom-pinned
@@ -125,18 +157,19 @@ let productCounter = 0;
 export async function seedProduct({ shippingClass = "standard", price = 1000, stock = 10 } = {}) {
   productCounter += 1;
   const suffix = `${Date.now()}-${productCounter}`;
+  const demo = DEMO() ? await pickDemo(Product, "product") : null;
   const product = await Product.create({
-    name: `E2E Test Proizvod ${suffix}`,
+    name: demo?.name ?? `E2E Test Proizvod ${suffix}`,
     slug: `e2e-test-proizvod-${suffix}`,
     sku: `E2E-${suffix}`,
-    shortDescription: "Test proizvod za E2E scenario.",
+    shortDescription: demo?.description ?? "Test proizvod za E2E scenario.",
     shippingClass,
     isActive: true,
     // required for a published product - see product.model.js's
     // validatePublishInvariants. Points at a placeholder path, not a real uploaded
     // file - fine here since the product-detail page only renders the URL string,
     // it never reads the file from disk during these tests.
-    image: { img: "/images/site/default-og.webp", imgDesc: "E2E test placeholder slika" },
+    image: demo?.image ?? { img: "/images/site/default-og.webp", imgDesc: "E2E test placeholder slika" },
     variations: [
       {
         label: "Standard",
@@ -241,11 +274,12 @@ let serviceCounter = 0;
 export async function seedService({ price = 3000, duration = 30 } = {}) {
   serviceCounter += 1;
   const suffix = `${Date.now()}-${serviceCounter}`;
+  const demo = DEMO() ? await pickDemo(Service, "service") : null;
   const service = await Service.create({
-    name: `E2E Test Usluga ${suffix}`,
+    name: demo?.name ?? `E2E Test Usluga ${suffix}`,
     slug: `e2e-test-usluga-${suffix}`,
-    shortDescription: "Test usluga za E2E scenario.",
-    image: { img: "/images/site/default-og.webp", imgDesc: "E2E test placeholder slika" },
+    shortDescription: demo?.description ?? "Test usluga za E2E scenario.",
+    image: demo?.image ?? { img: "/images/site/default-og.webp", imgDesc: "E2E test placeholder slika" },
     isActive: true,
     packages: [
       {
@@ -532,10 +566,12 @@ export async function seedPackage({ service, sessions = 3, totalPrice = 6000 } =
   packageCounter += 1;
   const suffix = `${Date.now()}-${packageCounter}`;
   const variant = service.packages[0];
+  const demo = DEMO() ? await pickDemo(Package, "package") : null;
   return Package.create({
-    name: `E2E Test Paket ${suffix}`,
+    ...(demo ? { image: demo.image, shortDescription: demo.description } : {}),
+    name: demo?.name ?? `E2E Test Paket ${suffix}`,
     slug: `e2e-test-paket-${suffix}`,
-    description: "Test paket za E2E scenario.",
+    description: demo?.description ?? "Test paket za E2E scenario.",
     items: [{ service: service._id, servicePackageId: variant._id, sessions }],
     totalPrice,
     isActive: true,

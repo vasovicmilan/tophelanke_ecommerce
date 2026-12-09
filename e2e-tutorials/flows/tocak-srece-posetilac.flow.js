@@ -2,7 +2,8 @@ import { expect, typeSlowly } from "../scripts/tutorial.fixture.js";
 import { clickVisibly, scrollToSmoothly, highlight, selectOptionVisibly, focusIfPresent } from "../scripts/slow-actions.js";
 import Service from "../../src/models/service.model.js";
 
-const FREE_SERVICE_SLUGS = ["relaks-masaza", "neo-sculpt-pro", "teslatone-24"];
+// TopHelanke's wheel gives discounts only (no free services), so there is nothing to seed here
+const FREE_SERVICE_SLUGS = [];
 
 /**
  * The wheel's "free treatment" prizes are tied to real services by slug - on a fresh tutorial

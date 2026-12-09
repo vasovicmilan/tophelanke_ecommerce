@@ -4,8 +4,8 @@
     "en": "Wheel of fortune: the visitor's side"
   },
   "intro": {
-    "sr": "Na sajmu posetilac skenira QR kod, ostavi kontakt i zavrti točak. Uvek nešto dobije: popust ili besplatan tretman, u obliku koda koji važi jednom.",
-    "en": "At the fair a visitor scans the QR code, leaves their contact and spins the wheel. They always win something: a discount or a free treatment, as a code valid once."
+    "sr": "Na sajmu posetilac skenira QR kod, ostavi kontakt i zavrti točak. Uvek nešto dobije: popust u obliku koda koji važi jednom.",
+    "en": "At the fair a visitor scans the QR code, leaves their contact and spins the wheel. They always win something: a discount, as a code valid once."
   },
   "steps": {
     "tocak-otvaranje": {
@@ -21,8 +21,8 @@
         "sr": "Točak",
         "en": "The wheel"
       },
-      "sr": "Točak je prikazan odmah, da posetilac vidi sve moguće nagrade pre nego što se prijavi. Veće polje znači veću šansu: najčešće je popust od 10%, ređe 15% i 20%, a najređe besplatan tretman.",
-      "en": "The wheel is shown right away, so the visitor sees all possible prizes before signing up. A bigger slice means a bigger chance: most often a 10% discount, less often 15% and 20%, and rarest of all a free treatment."
+      "sr": "Točak je prikazan odmah, da posetilac vidi sve moguće nagrade pre nego što se prijavi. Veće polje znači veću šansu: najčešće je popust od 10%, ređe 15% i 20%, a najređe 30%.",
+      "en": "The wheel is shown right away, so the visitor sees all possible prizes before signing up. A bigger slice means a bigger chance: most often a 10% discount, less often 15% and 20%, and rarest of all 30%."
     },
     "tocak-ime": {
       "heading": {
@@ -45,8 +45,8 @@
         "sr": "Šta zanima posetioca",
         "en": "What the visitor is interested in"
       },
-      "sr": "Izbor oblasti (tretmani i masaže, kozmetika i nega, saradnja) govori šta posetioca zanima i prenosi se u newsletter, pa dobija samo ono što ga zanima.",
-      "en": "The chosen area (treatments and massages, cosmetics and care, partnership) tells what the visitor is interested in and carries over to the newsletter, so they only get what they care about."
+      "sr": "Izbor oblasti (fitness i trening, svakodnevna garderoba, saradnja) govori šta posetioca zanima i prenosi se u newsletter, pa dobija samo ono što ga zanima.",
+      "en": "The chosen area (fitness and training, everyday wear, partnership) tells what the visitor is interested in and carries over to the newsletter, so they only get what they care about."
     },
     "tocak-pristanak": {
       "heading": {
@@ -93,8 +93,8 @@
         "sr": "Rok važenja",
         "en": "Validity"
       },
-      "sr": "Kod ima rok važenja, što podstiče da se vrate u salon u narednim danima.",
-      "en": "The code has an expiry date, which encourages coming back to the salon in the following days."
+      "sr": "Kod ima rok važenja, što podstiče da ga iskoriste u narednim danima.",
+      "en": "The code has an expiry date, which encourages using it in the following days."
     }
   }
 }

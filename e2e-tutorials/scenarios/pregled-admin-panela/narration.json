@@ -29,16 +29,16 @@
         "sr": "Danas",
         "en": "Today"
       },
-      "sr": "Blok „Danas“ je operativni pregled dana: koliko termina je zakazano za danas. Korisno pre otvaranja salona, da se zna kako izgleda raspored.",
-      "en": "The “Danas” block is the day's operational view: how many appointments are booked for today. Useful before opening the salon, to know what the schedule looks like."
+      "sr": "Blok „Danas“ je operativni pregled dana: koliko termina je zakazano za danas. Korisno na početku dana, da se zna kako izgleda raspored.",
+      "en": "The “Danas” block is the day's operational view: how many appointments are booked for today. Useful at the start of the day, to know what the schedule looks like."
     },
     "pocetna-pregled-stanja": {
       "heading": {
         "sr": "Pregled stanja",
         "en": "General state"
       },
-      "sr": "„Pregled“ je opšte stanje sistema koje nije hitno: potvrđeni termini, aktivni zaposleni, registrovani korisnici, aktivni kupljeni paketi, neaktivni resursi i broj prijava na newsletter. Neaktivan resurs, na primer aparat u servisu, tiho blokira sve usluge koje ga koriste, pa vredi povremeno proveriti ovaj broj.",
-      "en": "“Pregled” is the general, non-urgent state of the system: confirmed appointments, active employees, registered users, active purchased packages, inactive resources and the number of newsletter signups. An inactive resource, for example a device in repair, silently blocks every service that uses it, so it is worth checking this number from time to time."
+      "sr": "„Pregled“ je opšte stanje sistema koje nije hitno: potvrđeni termini, aktivni zaposleni, registrovani korisnici, aktivni kupljeni paketi, neaktivni resursi i broj prijava na newsletter. Neaktivan resurs, na primer prostorija koja je privremeno zatvorena, tiho blokira sve usluge koje ga koriste, pa vredi povremeno proveriti ovaj broj.",
+      "en": "“Pregled” is the general, non-urgent state of the system: confirmed appointments, active employees, registered users, active purchased packages, inactive resources and the number of newsletter signups. An inactive resource, for example a room that is temporarily closed, silently blocks every service that uses it, so it is worth checking this number from time to time."
     },
     "pocetna-aktivnost-tabovi": {
       "heading": {

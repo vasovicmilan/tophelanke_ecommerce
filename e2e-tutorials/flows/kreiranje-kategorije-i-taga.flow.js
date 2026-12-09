@@ -10,7 +10,7 @@ import Category from "../../src/models/category.model.js";
 import Tag from "../../src/models/tag.model.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../fixtures/placeholder.jpg");
+const DEMO_IMAGE = path.resolve(__dirname, "../fixtures/images/kategorija.jpg");
 
 /**
  * Shared flow of "kreiranje-kategorije-i-taga" / "-mobilni" - the two ways an admin groups the
@@ -18,8 +18,8 @@ const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../fixtures/placeholder.jpg")
  */
 export async function run({ page, tut, mobile }) {
   const suffix = Date.now();
-  const categoryName = `Tretmani lica ${suffix}`;
-  const tagName = `Anti-age ${suffix}`;
+  const categoryName = `Sportske helanke ${suffix}`;
+  const tagName = `Visok struk ${suffix}`;
   const adminEmail = `tutorial-kategorija-admin-${suffix}@example.com`;
   await seedAdminUser({ email: adminEmail, firstName: "Admin", lastName: "Nalog" });
 
@@ -32,16 +32,16 @@ export async function run({ page, tut, mobile }) {
   });
 
   await tut.step("kategorija-domen", async () => {
-    await selectOptionVisibly(page.locator('select[name="domain"]'), "service");
+    await selectOptionVisibly(page.locator('select[name="domain"]'), "product");
   });
 
   await tut.step("kategorija-opis", async () => {
-    await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Nega i podmlađivanje kože lica.");
+    await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Helanke za trening, jogu i šetnju.");
   });
 
   await tut.step("kategorija-slika", async () => {
-    await uploadFileVisibly(page.locator('input[name="categoryImage"]'), PLACEHOLDER_IMAGE);
-    await typeSlowly(page.locator('input[name="categoryImageDesc"]'), "Tretman lica - naslovna slika");
+    await uploadFileVisibly(page.locator('input[name="categoryImage"]'), DEMO_IMAGE);
+    await typeSlowly(page.locator('input[name="categoryImageDesc"]'), "Sportske helanke - naslovna slika");
   });
 
   await tut.step("kategorija-cuvanje", async () => {
@@ -51,7 +51,7 @@ export async function run({ page, tut, mobile }) {
 
   const category = await Category.findOne({ name: categoryName });
   expect(category).toBeTruthy();
-  expect(category.domain).toBe("service");
+  expect(category.domain).toBe("product");
 
   await navigateAdminViaMenu(page, tut, undefined, { groupLabel: "Katalog", itemLabel: "Tagovi", stepIdPrefix: "admin-tagovi", mobile });
   await clickAdminCreateButton(page, tut, undefined, { createLabel: "Novi tag", stepIdPrefix: "admin-tagovi" });

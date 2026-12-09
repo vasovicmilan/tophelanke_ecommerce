@@ -69,8 +69,8 @@
         "sr": "Završetak termina",
         "en": "Complete the appointment"
       },
-      "sr": "Kad je tretman obavljen, {kliknemo} „Označi kao završen“. Tada se obračunava provizija zaposlenog, a ako je plaćeno paketom, troši se jedna seansa.",
-      "en": "When the treatment is done, we {click} “Označi kao završen”. That is when the employee's commission is calculated and, if paid by a package, one session is spent."
+      "sr": "Kad je usluga obavljena, {kliknemo} „Označi kao završen“. Tada se obračunava provizija zaposlenog, a ako je plaćeno paketom, troši se jedna seansa.",
+      "en": "When the service is done, we {click} “Označi kao završen”. That is when the employee's commission is calculated and, if paid by a package, one session is spent."
     }
   }
 }

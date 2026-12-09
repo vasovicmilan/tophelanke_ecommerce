@@ -8,7 +8,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../fixtures/placeholder.jpg");
+const DEMO_IMAGE = path.resolve(__dirname, "../fixtures/images/usluga-stilizovanje.jpg");
 import Service from "../../src/models/service.model.js";
 
 /**
@@ -17,7 +17,7 @@ import Service from "../../src/models/service.model.js";
  */
 export async function run({ page, tut, mobile }) {
   const suffix = Date.now();
-  const serviceName = `Higijenski tretman lica ${suffix}`;
+  const serviceName = `Stilizovanje garderobe ${suffix}`;
   const adminEmail = `tutorial-usluga-admin-${suffix}@example.com`;
   await seedAdminUser({ email: adminEmail, firstName: "Admin", lastName: "Nalog" });
 
@@ -27,7 +27,7 @@ export async function run({ page, tut, mobile }) {
 
   await tut.step("usluga-faza1-naziv", async () => {
     await typeSlowly(page.locator('input[name="name"]'), serviceName);
-    await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Dubinsko čišćenje i hidratacija lica za zdrav i odmoran ten.");
+    await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Savet o kombinovanju garderobe za svaki dan, uz izbor veličina.");
   });
   await tut.step("usluga-faza1-trajanje", async () => {
     const duration = page.locator('input[name="defaultDuration"]');
@@ -35,8 +35,8 @@ export async function run({ page, tut, mobile }) {
     await duration.fill("60");
   });
   await tut.step("usluga-faza1-slika", async () => {
-    await uploadFileVisibly(page.locator('input[name="serviceImage"]'), PLACEHOLDER_IMAGE);
-    await typeSlowly(page.locator('input[name="imageDesc"]'), "Higijenski tretman lica");
+    await uploadFileVisibly(page.locator('input[name="serviceImage"]'), DEMO_IMAGE);
+    await typeSlowly(page.locator('input[name="imageDesc"]'), "Stilizovanje garderobe - vešalice sa kombinacijama");
   });
   await tut.step("usluga-faza1-nastavak", async () => {
     await clickVisibly(page.locator("[data-submit-btn]"), { mobile });

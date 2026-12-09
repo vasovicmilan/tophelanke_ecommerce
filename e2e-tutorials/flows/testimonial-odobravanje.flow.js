@@ -16,7 +16,7 @@ import Testimonial from "../../src/models/testimonial.model.js";
 export async function run({ page, browser, tut, mobile, scenarioId }) {
   const suffix = Date.now();
   const guestName = `Jelena Marković ${suffix}`;
-  const message = `Odlično iskustvo, tretman je bio profesionalan i prijatan. ${suffix}`;
+  const message = `Odličan kvalitet, helanke su udobne i dobro stoje. ${suffix}`;
 
   await tut.step("otvaranje-pocetne", async () => {
     await page.goto("/");

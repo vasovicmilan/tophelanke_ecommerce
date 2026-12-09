@@ -15,6 +15,7 @@ import {
 import { generateUniqueSlug } from "../utils/slug.util.js";
 import { validationError, notFound, conflict, badRequest } from "../utils/error.util.js";
 import { logInfo } from "../utils/logger.util.js";
+import { isTagIndexable } from "../utils/tag-indexing.util.js";
 
 function ensureValidDomain(domain) {
   if (!CATEGORY_DOMAINS.includes(domain)) badRequest(`Domen mora biti jedan od: ${CATEGORY_DOMAINS.join(", ")}`);
@@ -51,6 +52,17 @@ export async function getPublicTags(domain) {
   ensureValidDomain(domain);
   const tags = await tagRepo.findAllTagsByDomain(domain, { onlyActive: true });
   return mapTagsForPublic(tags);
+}
+
+// Samo tagovi čija se arhiva indeksira - sitemap ne sme da nudi noindex strane.
+export async function getSitemapTags(domain) {
+  ensureValidDomain(domain);
+  const repoByDomain = { post: postRepo, service: serviceRepo, product: productRepo };
+  const [tags, counts] = await Promise.all([
+    tagRepo.findAllTagsByDomain(domain, { onlyActive: true }),
+    repoByDomain[domain].countActiveByTag(),
+  ]);
+  return tags.filter((tag) => isTagIndexable(tag, counts.get(String(tag._id)) || 0));
 }
 
 export async function getTagsForSelect(domain) {
@@ -123,6 +135,7 @@ export default {
   getTagForEdit,
   getTagBySlugAndDomain,
   getPublicTags,
+  getSitemapTags,
   getTagsForSelect,
   createTag,
   updateTagById,

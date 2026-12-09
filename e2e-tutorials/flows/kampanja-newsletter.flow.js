@@ -14,7 +14,7 @@ import Campaign from "../../src/models/campaign.model.js";
  */
 export async function run({ page, tut, mobile }) {
   const suffix = Date.now();
-  const title = `Jesenja ponuda ${suffix}`;
+  const title = `Zimska ponuda ${suffix}`;
   const adminEmail = `tutorial-kampanja-admin-${suffix}@example.com`;
   await seedAdminUser({ email: adminEmail, firstName: "Admin", lastName: "Nalog" });
 
@@ -26,7 +26,7 @@ export async function run({ page, tut, mobile }) {
     await typeSlowly(page.locator('input[name="title"]'), title);
   });
   await tut.step("kampanja-predmet", async () => {
-    await typeSlowly(page.locator('input[name="subject"]'), "Jesenja ponuda: tretmani lica uz popust");
+    await typeSlowly(page.locator('input[name="subject"]'), "Zimska ponuda: helanke i trenerke uz popust");
   });
   await tut.step("kampanja-segment", async () => {
     const box = page.locator('input[name="targetInterests"][value="products"]');
@@ -39,7 +39,7 @@ export async function run({ page, tut, mobile }) {
     await widget.locator("[data-block-type-select]").selectOption("paragraph");
     await clickVisibly(widget.locator("[data-block-add]"), { mobile });
     const block = widget.locator("[data-content-block]").last();
-    await typeSlowly(block.locator('[data-block-field="text"]'), "Ove jeseni pripremili smo posebne cene za tretmane lica. Termine možete zakazati online.");
+    await typeSlowly(block.locator('[data-block-field="text"]'), "Ove zime pripremili smo posebne cene za helanke i trenerke. Poručite online, dostava širom Srbije.");
   });
   await tut.step("kampanja-cuvanje", async () => {
     await clickVisibly(page.locator("[data-submit-btn]"), { mobile });

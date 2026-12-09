@@ -1,6 +1,7 @@
 import { expect } from "../scripts/tutorial.fixture.js";
 import { clickMainNavLink, openMoreMenuLink, openListedItem, clickVisibly } from "../scripts/slow-actions.js";
 import { seedService, seedEmployee, seedProduct, seedPackage } from "../../test/e2e/helpers/e2e-helpers.js";
+import { seedDemoShowcase } from "../scripts/demo-showcase.js";
 
 /**
  * Shared flow of "pregled-sajta" / "pregled-sajta-mobilni" - a tour of the PUBLIC site for
@@ -14,6 +15,7 @@ export async function run({ page, tut, mobile }) {
   await seedEmployee({ service });
   await seedPackage({ service, sessions: 3, totalPrice: 9000 });
   const product = await seedProduct({ price: 2900, stock: 10 });
+  await seedDemoShowcase();
 
   await tut.step("otvaranje-pocetne", async () => {
     await page.goto("/");

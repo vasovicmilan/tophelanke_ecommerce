@@ -7,7 +7,7 @@ import { expectFlashSuccess } from "../../../test/e2e/helpers/e2e-helpers.js";
 import Post from "../../../src/models/post.model.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../../fixtures/placeholder.jpg");
+const DEMO_IMAGE = path.resolve(__dirname, "../../fixtures/images/blog-vodic-velicina.jpg");
 
 /**
  * Tutorial scenario, not a regression test - the CONTENT side of the admin
@@ -37,7 +37,7 @@ test.describe("Tutorial: kreiranje blog posta (telefon)", () => {
     const adminEmail = `tutorial-post-create-admin-${Date.now()}@example.com`;
     await seedAdminUser({ email: adminEmail, firstName: "Admin", lastName: "Nalog" });
 
-    const postTitle = `5 saveta za negu kože - ${Date.now()}`;
+    const postTitle = `Kako da izaberete veličinu helanki - ${Date.now()}`;
 
     await tut.step("admin-prijava", async () => {
       await loginViaUISlowly(page, { email: adminEmail });
@@ -49,7 +49,7 @@ test.describe("Tutorial: kreiranje blog posta (telefon)", () => {
 
     await tut.step("unos-naslova-i-opisa", async () => {
       await typeSlowly(page.locator('input[name="title"]'), postTitle);
-      await typeSlowly(page.locator('textarea[name="excerpt"]'), "Jednostavni svakodnevni koraci koji stvarno prave razliku.");
+      await typeSlowly(page.locator('textarea[name="excerpt"]'), "Merenje struka i kukova u tri koraka, pa tabela veličina.");
     });
 
     await tut.step("dodavanje-pasusa", async () => {
@@ -60,7 +60,7 @@ test.describe("Tutorial: kreiranje blog posta (telefon)", () => {
       await blocksWidget.locator("[data-block-type-select]").selectOption("paragraph");
       await blocksWidget.locator("[data-block-add]").click();
       const newBlock = blocksWidget.locator("[data-content-block]").last();
-      await typeSlowly(newBlock.locator('[data-block-field="text"]'), "Nega kože ne mora da bude komplikovana - par doslednih navika daje bolje rezultate od skupih tretmana bez rutine.");
+      await typeSlowly(newBlock.locator('[data-block-field="text"]'), "Izmerite obim struka i kukova, pa uporedite sa tabelom veličina - tako izbegavate zamenu i vraćanje.");
     });
 
     await tut.step("izbor-statusa", async () => {
@@ -70,8 +70,8 @@ test.describe("Tutorial: kreiranje blog posta (telefon)", () => {
 
     await tut.step("otpremanje-naslovne-slike", async () => {
       await goToFormStep(page, "Slika i SEO");
-      await page.locator('input[name="coverImage"]').setInputFiles(PLACEHOLDER_IMAGE);
-      await typeSlowly(page.locator('input[name="coverImageDesc"]'), "Nega kože - naslovna fotografija");
+      await page.locator('input[name="coverImage"]').setInputFiles(DEMO_IMAGE);
+      await typeSlowly(page.locator('input[name="coverImageDesc"]'), "Helanke i krojački metar - naslovna slika");
     });
 
     await tut.step("cuvanje-posta", async () => {

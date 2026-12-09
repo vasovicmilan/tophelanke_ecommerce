@@ -69,8 +69,8 @@
         "sr": "Vrsta artikla",
         "en": "Product kind"
       },
-      "sr": "Administrator bira vrstu artikla - ona određuje koja polja dobija u sledećem koraku. Za serum je to „Varijante po nazivu”, na primer po zapremini.",
-      "en": "The admin picks the product kind - it decides which fields appear in the next step. For a serum that is \"Variants by name\", for example by volume."
+      "sr": "Administrator bira vrstu artikla - ona određuje koja polja dobija u sledećem koraku. Za komplet koji se prodaje u nekoliko izvedbi je to „Varijante po nazivu”, na primer „Top” ili „Top i helanke”. Za odeću sa veličinama i bojama bira se „Odeća”.",
+      "en": "The admin picks the product kind - it decides which fields appear in the next step. For a set sold in a few versions that is \"Variants by name\", for example \"Top\" or \"Top and leggings\". For clothing with sizes and colours the kind is \"Odeća\"."
     },
     "faza1-nastavak": {
       "heading": {
@@ -125,8 +125,8 @@
         "sr": "Faza 3: način dostave",
         "en": "Phase 3: shipping method"
       },
-      "sr": "Administrator bira način dostave - „redovna pošta” za većinu artikala, ili opciju za velike i teške uređaje kod kojih se cena dostave procenjuje ručno. Kod vrsta kojima ova polja obično ne trebaju, sakrivena su iza dugmeta „Dostava i dostupnost (napredno)”.",
-      "en": "The admin picks a shipping method - \"regular post\" for most items, or the option for large and heavy devices where shipping is priced manually. For kinds that rarely need these fields, they are tucked behind the \"Shipping and availability (advanced)\" button."
+      "sr": "Administrator bira način dostave - „redovna pošta” za većinu artikala, ili opciju za velike i teške artikle kod kojih se cena dostave procenjuje ručno. Kod vrsta kojima ova polja obično ne trebaju, sakrivena su iza dugmeta „Dostava i dostupnost (napredno)”.",
+      "en": "The admin picks a shipping method - \"regular post\" for most items, or the option for large and heavy items where shipping is priced manually. For kinds that rarely need these fields, they are tucked behind the \"Shipping and availability (advanced)\" button."
     },
     "faza3-objavljivanje": {
       "heading": {

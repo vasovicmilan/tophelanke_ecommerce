@@ -45,7 +45,7 @@ describe("view templates - no inline code (CSP without 'unsafe-inline')", () => 
   });
 
   it("nema inline rukovalaca događaja (onclick=, onchange=, onsubmit=, onload=...)", () => {
-    assert.deepEqual(offenders(/\son[a-z]+\s*=\s*["']/i), []);
+    assert.deepEqual(offenders(/\son[a-z]+\s*=\s*\\?["']/i), []);
   });
 
   it("nema javascript: linkova", () => {

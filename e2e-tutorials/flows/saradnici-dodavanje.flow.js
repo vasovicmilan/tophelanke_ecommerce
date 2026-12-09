@@ -11,16 +11,16 @@ import { openMoreMenuLink, openListedItem } from "../scripts/slow-actions.js";
 import BusinessPartner from "../../src/models/business-partner.model.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../fixtures/placeholder.jpg");
+const DEMO_IMAGE = path.resolve(__dirname, "../fixtures/images/saradnik.jpg");
 
 /**
  * Shared flow of "saradnici-dodavanje" / "-mobilni" - an admin adds a collaborator (a partner
- * company with its own showcase page and an outbound link carrying the salon's referral code),
+ * company with its own showcase page and an outbound link carrying the shop's referral code),
  * then the public "Nasi saradnici" page shows it.
  */
 export async function run({ page, tut, mobile }) {
   const suffix = Date.now();
-  const name = `Kozmetička laboratorija ${suffix}`;
+  const name = `Fitness studio Aktiv ${suffix}`;
   const adminEmail = `tutorial-saradnik-admin-${suffix}@example.com`;
   await seedAdminUser({ email: adminEmail, firstName: "Admin", lastName: "Nalog" });
 
@@ -32,11 +32,11 @@ export async function run({ page, tut, mobile }) {
     await typeSlowly(page.locator('input[name="name"]'), name);
   });
   await tut.step("saradnik-opis", async () => {
-    await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Naš provereni dobavljač profesionalne kozmetike.");
+    await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Fitness studio sa kojim razmenjujemo preporuke.");
   });
   await tut.step("saradnik-slika", async () => {
-    await uploadFileVisibly(page.locator('input[name="coverImage"]'), PLACEHOLDER_IMAGE);
-    await typeSlowly(page.locator('input[name="coverImageDesc"]'), "Kozmetička laboratorija - naslovna slika");
+    await uploadFileVisibly(page.locator('input[name="coverImage"]'), DEMO_IMAGE);
+    await typeSlowly(page.locator('input[name="coverImageDesc"]'), "Fitness studio Aktiv - naslovna slika");
   });
   await tut.step("saradnik-link", async () => {
     await typeSlowly(page.locator('input[name="outboundUrl"]'), `https://partner.example/?ref=${BRAND.refCode}`);

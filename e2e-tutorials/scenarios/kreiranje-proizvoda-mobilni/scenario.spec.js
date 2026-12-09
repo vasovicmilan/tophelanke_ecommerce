@@ -7,7 +7,7 @@ import { expectFlashSuccess } from "../../../test/e2e/helpers/e2e-helpers.js";
 import Product from "../../../src/models/product.model.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../../fixtures/placeholder.jpg");
+const DEMO_IMAGE = path.resolve(__dirname, "../../fixtures/images/proizvod-komplet.jpg");
 
 /**
  * Tutorial scenario, not a regression test - the most involved admin flow in
@@ -44,17 +44,17 @@ test.describe("Tutorial: kreiranje proizvoda (telefon)", () => {
     await seedAdminUser({ email: adminEmail, firstName: "Admin", lastName: "Nalog" });
 
     const suffix = Date.now();
-    const productName = `Serum za lice sa vitaminom C ${suffix}`;
-    const productSku = `SRM-VITC-${suffix}`;
+    const productName = `Fitness komplet top i helanke ${suffix}`;
+    const productSku = `FKM-TH-${suffix}`;
 
     // jedan već postojeći dodatak, da bi u fazi 3 imalo šta da se izabere kao "Uz ovo ide"
     const addon = await Product.create({
-      name: `Četkica za nanošenje seruma ${suffix}`,
-      slug: `cetkica-za-serum-${suffix}`,
-      sku: `CTK-${suffix}`,
-      shortDescription: "Mekana četkica za ravnomerno nanošenje.",
+      name: `Majica kratkih rukava ${suffix}`,
+      slug: `majica-kratkih-rukava-${suffix}`,
+      sku: `MAJ-${suffix}`,
+      shortDescription: "Lagana majica za svaki dan.",
       isActive: true,
-      image: { img: "/images/site/default-og.webp", imgDesc: "Četkica za nanošenje seruma" },
+      image: { img: "/images/demo/proizvod-majica-medium.webp", imgDesc: "Majica kratkih rukava" },
       variations: [{ label: "Standard", price: 600, stock: 20, isActive: true }],
     });
 
@@ -88,14 +88,14 @@ test.describe("Tutorial: kreiranje proizvoda (telefon)", () => {
 
     // --- faza 2: varijante, medija ---
     await tut.step("faza2-kratak-opis", async () => {
-      await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Lagana formula sa vitaminom C za ujednačen ten i prirodan sjaj.");
+      await typeSlowly(page.locator('textarea[name="shortDescription"]'), "Komplet od elastičnog materijala: sportski top i helanke visokog struka.");
     });
 
     await tut.step("faza2-dodavanje-varijante", async () => {
       const editor = page.locator("[data-variation-editor]");
       await editor.locator("[data-ve-add]").click();
       const row = editor.locator("[data-ve-row]").last();
-      await typeSlowly(row.locator('input[placeholder="npr. 250 ml"]'), "30 ml");
+      await typeSlowly(row.locator('input[placeholder="npr. 250 ml"]'), "Top i helanke");
       await typeSlowly(row.locator("[data-ve-price]"), "2900");
       // novi red već ima 0 u polju za zalihe - prvo ga praznimo
       await row.locator("[data-ve-stock]").fill("");
@@ -103,8 +103,8 @@ test.describe("Tutorial: kreiranje proizvoda (telefon)", () => {
     });
 
     await tut.step("faza2-otpremanje-slike", async () => {
-      await page.locator('input[name="productImage"]').setInputFiles(PLACEHOLDER_IMAGE);
-      await typeSlowly(page.locator('input[name="imageDesc"]'), "Serum za lice sa vitaminom C - bočica 30ml");
+      await page.locator('input[name="productImage"]').setInputFiles(DEMO_IMAGE);
+      await typeSlowly(page.locator('input[name="imageDesc"]'), "Fitness komplet - top i helanke");
     });
 
     await tut.step("faza2-nastavak", async () => {
@@ -144,7 +144,7 @@ test.describe("Tutorial: kreiranje proizvoda (telefon)", () => {
     expect(product.name).toBe(productName);
     expect(product.isActive).toBe(true);
     expect(product.variations).toHaveLength(1);
-    expect(product.variations[0].label).toBe("30 ml");
+    expect(product.variations[0].label).toBe("Top i helanke");
     expect(product.productKind).toBe("named");
     expect(product.crossSellProducts.map(String)).toEqual([addon._id.toString()]);
     expect(product.variations[0].price).toBe(2900);

@@ -4,8 +4,8 @@
     "en": "Creating a resource"
   },
   "intro": {
-    "sr": "Administrator dodaje resurs (aparat ili sto) koji termini zauzimaju: naziv, kapacitet i napomena, sve kroz menije.",
-    "en": "An administrator adds a resource (a device or table) that appointments reserve: name, capacity and a note, all through the menus."
+    "sr": "Administrator dodaje resurs (kabina ili aparat) koji termini zauzimaju: naziv, kapacitet i napomena, sve kroz menije.",
+    "en": "An administrator adds a resource (a room or device) that appointments reserve: name, capacity and a note, all through the menus."
   },
   "steps": {
     "admin-resursi-otvara-meni": {
@@ -29,24 +29,24 @@
         "sr": "Novi resurs",
         "en": "New resource"
       },
-      "sr": "{Kliknemo} „Novi resurs“. Resurs je aparat ili sto koji termin zauzima - dok je zauzet, nijedan drugi termin ga ne može koristiti preko njegovog kapaciteta.",
-      "en": "We {click} “Novi resurs”. A resource is a device or table an appointment reserves - while it is in use, no other appointment can exceed its capacity."
+      "sr": "{Kliknemo} „Novi resurs“. Resurs je kabina ili aparat koji termin zauzima - dok je zauzet, nijedan drugi termin ga ne može koristiti preko njegovog kapaciteta.",
+      "en": "We {click} “Novi resurs”. A resource is a room or device an appointment reserves - while it is in use, no other appointment can exceed its capacity."
     },
     "unos-naziva": {
       "heading": {
         "sr": "Naziv",
         "en": "Name"
       },
-      "sr": "Upisujemo naziv resursa, npr. naziv aparata.",
-      "en": "We type the resource's name, e.g. the name of a device."
+      "sr": "Upisujemo naziv resursa, npr. „Kabina 1”.",
+      "en": "We type the resource's name, e.g. “Kabina 1”."
     },
     "unos-kapaciteta": {
       "heading": {
         "sr": "Kapacitet",
         "en": "Capacity"
       },
-      "sr": "Kapacitet je broj termina koji mogu da koriste resurs istovremeno. Ovde su dva aparata istog tipa, pa je kapacitet 2.",
-      "en": "Capacity is how many appointments can use the resource at the same time. Here there are two devices of the same type, so the capacity is 2."
+      "sr": "Kapacitet je broj termina koji mogu da koriste resurs istovremeno. Ovde su dve istovetne kabine, pa je kapacitet 2.",
+      "en": "Capacity is how many appointments can use the resource at the same time. Here there are two identical rooms, so the capacity is 2."
     },
     "unos-napomene": {
       "heading": {

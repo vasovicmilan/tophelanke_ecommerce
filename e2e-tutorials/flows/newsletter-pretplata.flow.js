@@ -65,7 +65,7 @@ export async function run({ page, browser, tut, mobile, scenarioId }) {
   // system the signup came from (here: the footer, with the page it was sent from)
   await tut.step("admin-newsletter-oblast-izvor", async () => {
     await focusIfPresent(adminPage.getByText("Footer sajta").first());
-    await focusIfPresent(adminPage.getByText("Kozmetika i proizvodi").first());
+    await focusIfPresent(adminPage.getByText("Proizvodi i akcije").first());
   }, { page: adminPage, video: adminVideo });
 
   await tut.step("admin-newsletter-filteri", async () => {

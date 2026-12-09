@@ -37,8 +37,8 @@
         "sr": "Filteri",
         "en": "Filters"
       },
-      "sr": "Filteri po interesovanju i izvoru razdvajaju kontakte za usluge, za kozmetiku i poslovne (b2b), pa se svakoj grupi piše drugačije. Izvor razlikuje više sajmova.",
-      "en": "Filters by interest and source separate contacts for services, cosmetics and business (b2b), so each group gets a different message. The source tells several fairs apart."
+      "sr": "Filteri po interesovanju i izvoru razdvajaju kontakte za fitness i trening, za svakodnevnu garderobu i poslovne (b2b), pa se svakoj grupi piše drugačije. Izvor razlikuje više sajmova.",
+      "en": "Filters by interest and source separate contacts for fitness and training, everyday wear and business (b2b), so each group gets a different message. The source tells several fairs apart."
     },
     "tocak-detalji": {
       "heading": {
@@ -149,8 +149,8 @@
         "sr": "Filteri kodova",
         "en": "Code filters"
       },
-      "sr": "Filteri po nagradi i statusu pokazuju, na primer, koliko je besplatnih masaža još neiskorišćeno.",
-      "en": "Filters by prize and status show, for example, how many free massages are still unused."
+      "sr": "Filteri po nagradi i statusu pokazuju, na primer, koliko je kupona za 30% popusta još neiskorišćeno.",
+      "en": "Filters by prize and status show, for example, how many 30% discount coupons are still unused."
     },
     "admin-kuponi-otvara-meni": {
       "heading": {

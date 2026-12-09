@@ -4,8 +4,8 @@
     "en": "Business reports: what every number means"
   },
   "intro": {
-    "sr": "Poslovni izveštaji sabiraju rad salona po periodima: termine, prodavnicu, pakete, provizije i kupone. Ovde je objašnjeno šta pokazuje svaki blok i kako se čitaju sačuvani izveštaji.",
-    "en": "Business reports add up the salon's work per period: appointments, shop, packages, commissions and coupons. This explains what each block shows and how to read the saved reports."
+    "sr": "Poslovni izveštaji sabiraju rad firme po periodima: termine, prodavnicu, pakete, provizije i kupone. Ovde je objašnjeno šta pokazuje svaki blok i kako se čitaju sačuvani izveštaji.",
+    "en": "Business reports add up the company's work per period: appointments, shop, packages, commissions and coupons. This explains what each block shows and how to read the saved reports."
   },
   "steps": {
     "admin-izvestaji-otvara-meni": {
@@ -77,8 +77,8 @@
         "sr": "Termini",
         "en": "Appointments"
       },
-      "sr": "Blok o terminima daje ukupan prihod i broj zakazivanja, pa razlaganje „Po usluzi“ (koji tretmani donose najviše) i „Po terapeutu“ (ko je koliko radio i zaradio). Na osnovu toga se odlučuje šta promovisati i kako rasporediti smene.",
-      "en": "The appointments block gives the total revenue and number of bookings, then a breakdown “Po usluzi” (which treatments earn the most) and “Po terapeutu” (who worked and earned how much). This guides what to promote and how to plan shifts."
+      "sr": "Blok o terminima daje ukupan prihod i broj zakazivanja, pa razlaganje „Po usluzi“ (koje usluge donose najviše) i „Po terapeutu“ (ko je koliko radio i zaradio). Na osnovu toga se odlučuje šta promovisati i kako rasporediti smene.",
+      "en": "The appointments block gives the total revenue and number of bookings, then a breakdown “Po usluzi” (which services earn the most) and “Po terapeutu” (who worked and earned how much). This guides what to promote and how to plan shifts."
     },
     "izvestaji-detalj-prodavnica": {
       "heading": {
@@ -93,8 +93,8 @@
         "sr": "Paketi",
         "en": "Packages"
       },
-      "sr": "Kod paketa je „Obračun prodatih paketa“ posebno važan: paket se plaća unapred, a tretmani se odrađuju kasnije, pa ovaj blok pokazuje prihod od prodaje paketa i razlaganje „Po paketu“ (koliko je kog prodato).",
-      "en": "For packages the “Obračun prodatih paketa” is especially important: a package is paid in advance while the treatments are done later, so this block shows the revenue from package sales and a breakdown “Po paketu” (how many of each were sold)."
+      "sr": "Kod paketa je „Obračun prodatih paketa“ posebno važan: paket se plaća unapred, a usluge se odrađuju kasnije, pa ovaj blok pokazuje prihod od prodaje paketa i razlaganje „Po paketu“ (koliko je kog prodato).",
+      "en": "For packages the “Obračun prodatih paketa” is especially important: a package is paid in advance while the services are done later, so this block shows the revenue from package sales and a breakdown “Po paketu” (how many of each were sold)."
     },
     "izvestaji-detalj-provizije-kuponi": {
       "heading": {

@@ -30,16 +30,16 @@
         "sr": "Usluge",
         "en": "Services"
       },
-      "sr": "U meniju {kliknemo} „Usluge“ - ovde je spisak svih tretmana.",
-      "en": "In the menu we {click} “Usluge” - the list of all treatments."
+      "sr": "U meniju {kliknemo} „Usluge“ - ovde je spisak svih usluga.",
+      "en": "In the menu we {click} “Usluge” - the list of all services."
     },
     "nav-paketi": {
       "heading": {
         "sr": "Paketi",
         "en": "Packages"
       },
-      "sr": "{Kliknemo} „Paketi“ - paketi tretmana po povoljnijoj ceni.",
-      "en": "{Click} “Paketi” - treatment packages at a better price."
+      "sr": "{Kliknemo} „Paketi“ - paketi usluga po povoljnijoj ceni.",
+      "en": "{Click} “Paketi” - service packages at a better price."
     },
     "nav-prodavnica": {
       "heading": {
@@ -62,8 +62,8 @@
         "sr": "Naš tim",
         "en": "Our team"
       },
-      "sr": "{Kliknemo} „Naš tim“ - ko radi u salonu.",
-      "en": "{Click} “Naš tim” - who works at the salon."
+      "sr": "{Kliknemo} „Naš tim“ - ko je u timu.",
+      "en": "{Click} “Naš tim” - who is on the team."
     },
     "nav-partnerski-program": {
       "heading": {
@@ -86,8 +86,8 @@
         "sr": "O nama",
         "en": "About us"
       },
-      "sr": "U listi biramo „O nama“ - priča o salonu.",
-      "en": "From the list we pick “O nama” - the story of the salon."
+      "sr": "U listi biramo „O nama“ - priča o firmi.",
+      "en": "From the list we pick “O nama” - the story of the company."
     },
     "nav-faq": {
       "heading": {
@@ -102,8 +102,8 @@
         "sr": "Naši saradnici",
         "en": "Our collaborators"
       },
-      "sr": "Biramo „Naši saradnici“ - firme i stručnjaci sa kojima salon sarađuje.",
-      "en": "We pick “Naši saradnici” - the companies and specialists the salon works with."
+      "sr": "Biramo „Naši saradnici“ - firme i partneri sa kojima se sarađuje.",
+      "en": "We pick “Naši saradnici” - the companies and partners we work with."
     },
     "nav-logo": {
       "heading": {

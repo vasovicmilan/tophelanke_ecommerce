@@ -18,14 +18,14 @@ import Product from "../../src/models/product.model.js";
 export async function run({ page, browser, tut, mobile, scenarioId }) {
   const suffix = Date.now();
   const product = await Product.create({
-    name: `Industrijska mašina za pranje ${suffix}`,
-    slug: `industrijska-masina-za-pranje-${suffix}`,
+    name: `Fitness komplet po meri ${suffix}`,
+    slug: `fitness-komplet-po-meri-${suffix}`,
     sku: `UPIT-${suffix}`,
-    shortDescription: "Profesionalna oprema - cena zavisi od trenutnih uslova nabavke.",
+    shortDescription: "Izrada po vašim merama - cena zavisi od materijala i roka.",
     shippingClass: "freight",
     priceOnRequest: true,
     isActive: true,
-    image: { img: "/images/site/default-og.webp", imgDesc: "E2E test placeholder slika" },
+    image: { img: "/images/demo/proizvod-komplet-medium.webp", imgDesc: "Fitness komplet po meri" },
     variations: [{ label: "Standard", price: 0, stock: 1, isActive: true }],
   });
   const customerEmail = `tutorial-upit-${suffix}@example.com`;

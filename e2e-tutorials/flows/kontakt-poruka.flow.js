@@ -32,8 +32,8 @@ export async function run({ page, browser, tut, mobile, scenarioId }) {
     await typeSlowly(page.locator("#contact-email"), email);
   });
   await tut.step("kontakt-tema-poruka", async () => {
-    await typeSlowly(page.locator("#contact-topic"), "Pitanje o tretmanu lica");
-    await typeSlowly(page.locator("#contact-message"), "Zanima me koliko traje tretman i da li je potrebna prethodna konsultacija.");
+    await page.locator("#contact-topic").selectOption("Veličina i model");
+    await typeSlowly(page.locator("#contact-message"), "Zanima me koja veličina helanki odgovara mojim merama i da li su neprozirne.");
   });
   await tut.step("kontakt-pristanak", async () => {
     const consent = page.locator("#consentCheck");

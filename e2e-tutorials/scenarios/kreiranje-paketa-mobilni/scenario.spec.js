@@ -7,7 +7,7 @@ import { seedService, expectFlashSuccess } from "../../../test/e2e/helpers/e2e-h
 import Package from "../../../src/models/package.model.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PLACEHOLDER_IMAGE = path.resolve(__dirname, "../../fixtures/placeholder.jpg");
+const DEMO_IMAGE = path.resolve(__dirname, "../../fixtures/images/paket.jpg");
 
 /**
  * Tutorial scenario, not a regression test - the admin/catalog side of package
@@ -51,8 +51,8 @@ test.describe("Tutorial: kreiranje paketa (telefon)", () => {
     await clickAdminCreateButton(page, tut, undefined, { createLabel: "Novi paket", stepIdPrefix: "admin-paketi" });
 
     await tut.step("unos-osnovnih-podataka", async () => {
-      await typeSlowly(page.locator('input[name="name"]'), "Paket relaksacije - 5 seansi");
-      await typeSlowly(page.locator('textarea[name="description"]'), "Pet seansi masaže po sniženoj ceni u odnosu na pojedinačnu kupovinu.");
+      await typeSlowly(page.locator('input[name="name"]'), "Paket savetovanja - 5 seansi");
+      await typeSlowly(page.locator('textarea[name="description"]'), "Pet savetovanja o stilu i veličinama po sniženoj ceni u odnosu na pojedinačnu kupovinu.");
       await typeSlowly(page.locator('textarea[name="shortDescription"]'), "5 seansi, uštedite u odnosu na pojedinačnu cenu.");
     });
 
@@ -77,8 +77,8 @@ test.describe("Tutorial: kreiranje paketa (telefon)", () => {
 
     await tut.step("otpremanje-slike", async () => {
       await goToFormStep(page, "Slika i status");
-      await page.locator('input[name="packageImage"]').setInputFiles(PLACEHOLDER_IMAGE);
-      await typeSlowly(page.locator('input[name="imageDesc"]'), "Paket relaksacije - promo slika");
+      await page.locator('input[name="packageImage"]').setInputFiles(DEMO_IMAGE);
+      await typeSlowly(page.locator('input[name="imageDesc"]'), "Paket savetovanja - promo slika");
     });
 
     await tut.step("cuvanje-paketa", async () => {
@@ -87,7 +87,7 @@ test.describe("Tutorial: kreiranje paketa (telefon)", () => {
       await expectFlashSuccess(page);
     });
 
-    const pkg = await Package.findOne({ name: "Paket relaksacije - 5 seansi" }).sort({ createdAt: -1 }); // newest: earlier runs leave same-named packages behind
+    const pkg = await Package.findOne({ name: "Paket savetovanja - 5 seansi" }).sort({ createdAt: -1 }); // newest: earlier runs leave same-named packages behind
     expect(pkg).toBeTruthy();
     expect(pkg.totalPrice).toBe(15000);
     expect(pkg.items).toHaveLength(1);
