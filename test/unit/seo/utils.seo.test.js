@@ -65,9 +65,8 @@ describe("seo/utils.seo", () => {
       assert.equal(url, "https://tophelanke.com/prodavnica/esma-uredjaj");
     });
 
-    it("respects http vs https from the request", () => {
-      const url = buildCanonical(fakeReq({ protocol: "http" }), "/");
-      assert.match(url, /^http:\/\//);
+    it("always uses the configured site origin, never the request's host or protocol", () => {
+      assert.equal(buildCanonical(fakeReq({ protocol: "http", host: "www.tophelanke.com" }), "/blog"), "https://tophelanke.com/blog");
     });
   });
 

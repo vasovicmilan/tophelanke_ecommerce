@@ -1,4 +1,5 @@
 import redirectService from "../services/redirect.service.js";
+import { resolveLegacyPattern, decodePath } from "../utils/legacy-url-rules.util.js";
 import { AppError, isApiRequest } from "../utils/error.util.js";
 import { logError } from "../utils/logger.util.js";
 
@@ -11,7 +12,13 @@ import { logError } from "../utils/logger.util.js";
 // Anything not in the table falls through to notFoundHandler unchanged.
 export async function legacyUrlMiddleware(req, res, next) {
   try {
-    const redirect = await redirectService.resolveRedirect(req.path);
+    // Tabela prvo (kodirana putanja, pa čitljiva - unosi sa š/ž/ć mogu biti sačuvani u oba oblika), pa opšta pravila.
+    let redirect = await redirectService.resolveRedirect(req.path);
+    if (!redirect) {
+      const decoded = decodePath(req.path);
+      if (decoded !== req.path) redirect = await redirectService.resolveRedirect(decoded);
+    }
+    if (!redirect) redirect = resolveLegacyPattern(req.path);
     if (!redirect) return next();
 
     if (redirect.type === "redirect" && redirect.target) {

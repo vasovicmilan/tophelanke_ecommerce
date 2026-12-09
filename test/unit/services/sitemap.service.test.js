@@ -18,6 +18,11 @@ function mockAllSources(t, { services = [], packages = [], posts = [], experts =
   t.mock.method(productService, "listSlugsForSitemap", async () => products);
   t.mock.method(businessPartnerService, "listSlugsForSitemap", async () => partners);
   t.mock.method(categoryService, "getPublicCategories", async () => categories);
+  // brojevi po kategoriji: bez polja "count" kategorija se računa kao neprazna
+  const withCount = async (list) => list.map((category) => ({ count: 1, ...category }));
+  t.mock.method(postService, "attachPostCountsToCategories", withCount);
+  t.mock.method(productService, "attachProductCountsToCategories", withCount);
+  t.mock.method(serviceService, "attachServiceCountsToCategories", withCount);
   t.mock.method(tagService, "getSitemapTags", async () => tags);
 }
 
@@ -88,6 +93,9 @@ describe("sitemap.service", () => {
     t.mock.method(expertService, "listSlugsForSitemap", async () => []);
     t.mock.method(productService, "listSlugsForSitemap", async () => [{ slug: "still-works" }]);
     t.mock.method(categoryService, "getPublicCategories", async () => []);
+    t.mock.method(postService, "attachPostCountsToCategories", async (list) => list);
+    t.mock.method(productService, "attachProductCountsToCategories", async (list) => list);
+    t.mock.method(serviceService, "attachServiceCountsToCategories", async (list) => list);
     t.mock.method(tagService, "getSitemapTags", async () => []);
 
     const urls = await getSitemapUrls("https://tophelanke.com");
@@ -122,6 +130,13 @@ describe("sitemap.service", () => {
     assert.ok(urls.some((u) => u.loc === "https://tophelanke.com/usluge/tag/popularno"));
     const categoryUrl = urls.find((u) => u.loc === "https://tophelanke.com/usluge/kategorija/masaze");
     assert.equal(categoryUrl.lastmod, undefined);
+  });
+
+  it("leaves empty categories out of the sitemap because those pages are noindex", async (t) => {
+    mockAllSources(t, { categories: [{ slug: "prazna", count: 0 }, { slug: "puna", count: 4 }] });
+    const urls = await getSitemapUrls("https://tophelanke.com");
+    assert.ok(urls.some((u) => u.loc === "https://tophelanke.com/prodavnica/kategorija/puna"));
+    assert.ok(!urls.some((u) => u.loc.includes("/kategorija/prazna")));
   });
 
   it("skips a category/tag with no slug instead of producing a broken URL", async (t) => {

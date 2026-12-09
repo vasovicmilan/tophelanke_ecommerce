@@ -5,7 +5,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-re72-1",
     "type": "redirect",
-    "target": "/prodavnica/helanke-re72-1",
+    "target": "/prodavnica/helanke-od-eko-koze-re72-1-rosen-gold",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -22,7 +22,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-teksas-print",
     "type": "redirect",
-    "target": "/prodavnica/helanke-teksas-print",
+    "target": "/prodavnica/helanke-teksas-print-izgled-farmerki-univerzalna-velicina",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -39,7 +39,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-pucka-v-izrez",
     "type": "redirect",
-    "target": "/prodavnica/helanke-pucka-v-izrez",
+    "target": "/prodavnica/helanke-od-eko-koze-pucka-v-izrez-crne",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -56,7 +56,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-re72-3",
     "type": "redirect",
-    "target": "/prodavnica/helanke-re72-3",
+    "target": "/prodavnica/helanke-od-eko-koze-re72-3-zlatne-i-crne",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -73,7 +73,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-hurem",
     "type": "redirect",
-    "target": "/prodavnica/helanke-hurem",
+    "target": "/prodavnica/helanke-od-eko-koze-hurem-teget-sa-printom",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -90,7 +90,7 @@
     },
     "sourcePath": "/prodavnica/artikal/fitness-kompletic",
     "type": "redirect",
-    "target": "/prodavnica/fitness-kompletic",
+    "target": "/prodavnica/fitness-komplet-leopard-top-i-kratke-helanke-zlatni-i-srebrni",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -107,7 +107,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-r8005-2",
     "type": "redirect",
-    "target": "/prodavnica/helanke-r8005-2",
+    "target": "/prodavnica/kategorija/helanke",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -124,7 +124,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-pucka",
     "type": "redirect",
-    "target": "/prodavnica/helanke-pucka",
+    "target": "/prodavnica/helanke-pucka-visokog-struka-crne-plave-sive",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -141,7 +141,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-ml-5111",
     "type": "redirect",
-    "target": "/prodavnica/helanke-ml-5111",
+    "target": "/prodavnica/helanke-od-eko-koze-ml-5111-crne-visok-struk",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -158,7 +158,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-j2811",
     "type": "redirect",
-    "target": "/prodavnica/helanke-j2811",
+    "target": "/prodavnica/kategorija/helanke",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -175,7 +175,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-ms2159-13",
     "type": "redirect",
-    "target": "/prodavnica/helanke-ms2159-13",
+    "target": "/prodavnica/helanke-od-eko-koze-ms2159-13-crne-visok-struk",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -192,7 +192,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-5246",
     "type": "redirect",
-    "target": "/prodavnica/helanke-5246",
+    "target": "/prodavnica/helanke-od-eko-koze-5246-3d-print",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -209,7 +209,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-1706",
     "type": "redirect",
-    "target": "/prodavnica/helanke-1706",
+    "target": "/prodavnica/helanke-visokog-struka-1706-crne",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {
@@ -226,7 +226,7 @@
     },
     "sourcePath": "/prodavnica/artikal/helanke-9035",
     "type": "redirect",
-    "target": "/prodavnica/helanke-9035",
+    "target": "/prodavnica/helanke-visokog-struka-9035-crne",
     "note": "migracija sa starog sajta",
     "isActive": true,
     "createdAt": {

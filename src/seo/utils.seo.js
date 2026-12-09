@@ -1,3 +1,5 @@
+import { BUSINESS } from "../config/business.config.js";
+
 export function truncate(text, max = 160) {
   if (!text) return "";
   const plain = text.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -15,9 +17,11 @@ export function escape(str) {
   });
 }
 
+// Host comes from BUSINESS.siteUrl (one canonical origin), not from the request: a visit via www, http or
+// a stray proxy host must never produce a canonical that differs from the sitemap. `req` stays in the
+// signature so callers do not change.
 export function buildCanonical(req, path) {
-  const base = `${req.protocol}://${req.get("host")}`;
-  return `${base}${path.startsWith("/") ? path : "/" + path}`;
+  return `${BUSINESS.siteUrl}${path.startsWith("/") ? path : "/" + path}`;
 }
 
 // Appends ?page=N to a canonical URL when on page 2+ of a paginated listing -

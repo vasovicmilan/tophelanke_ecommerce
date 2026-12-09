@@ -47,6 +47,13 @@ function clientKey(req) {
 
 const skipInTest = () => process.env.NODE_ENV === "test";
 
+// robots.txt, sitemap.xml i llms.txt su jeftini (sitemap i llms su keširani) i crawler MORA da ih dobije: 429 na
+// robots.txt Google tretira kao "robots.txt not available" i može da uspori ili zaustavi indeksiranje.
+const CRAWLER_FILE_PATH = /^\/(?:robots\.txt|sitemap\.xml|llms\.txt)$/;
+export function isCrawlerFile(req) {
+  return (req.method === "GET" || req.method === "HEAD") && CRAWLER_FILE_PATH.test(req.path || "");
+}
+
 function handleRateLimitExceeded(message, statusCode = 429) {
   return (req, res, next) => {
     // Same path for web and /api: globalErrorHandler renders HTML or the standard
@@ -85,7 +92,7 @@ export const globalLimiter = rateLimit({
   keyGenerator: (req) => (isTutorialMedia(req) ? `media:${clientKey(req)}` : clientKey(req)),
   // /api/v1 is not counted here too - that made every API call spend from TWO buckets, so the
   // effective limit was the lower of the two.
-  skip: (req) => skipInTest() || API_V1_PATH.test(req.originalUrl || ""),
+  skip: (req) => skipInTest() || API_V1_PATH.test(req.originalUrl || "") || isCrawlerFile(req),
   handler: globalLimitExceeded,
 });
 

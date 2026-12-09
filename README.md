@@ -1,6 +1,6 @@
 # TopHelanke - online prodavnica i blog
 
-Node.js (Express 5, EJS), MongoDB (replica set), Bootstrap 5.3. Domen: https://tophelanke.com
+Node.js (Express 5, EJS), MongoDB (replica set), Bootstrap 5.3. Domen: https://tophelanke.com (bez www; www se preusmerava)
 
 ## Pokretanje
 ```bash

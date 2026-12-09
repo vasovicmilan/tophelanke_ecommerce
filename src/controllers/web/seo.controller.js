@@ -2,6 +2,7 @@ import * as sitemapService from "../../services/sitemap.service.js";
 import * as llmsTxtService from "../../services/llms-txt.service.js";
 import { logError } from "../../utils/logger.util.js";
 import { FEATURES } from "../../config/features.config.js";
+import { BUSINESS } from "../../config/business.config.js";
 import { createTtlCache } from "../../utils/ttl-cache.util.js";
 
 // sitemap.xml i llms.txt prave desetak upita u bazu pri svakom zahtevu, a menjaju se retko; sitemap je pritom
@@ -33,7 +34,23 @@ export function clearSeoCache() {
 // shop/blog-only deployment /zakazivanje doesn't exist and listing it would just
 // advertise a path that 404s.
 export function buildRobotsTxt(base, features = FEATURES) {
-  const lines = ["User-agent: *", "Disallow: /admin", "Disallow: /nalog", "Disallow: /moj-nalog", "Disallow: /newsletter/odjava", "Disallow: /uputstva"];
+  // Samo stranice bez sadržaja za pretragu: korpa i naplata, prijava/registracija, pretraga bloga, kuponi.
+  // (Sve one su i noindex, ovo samo štedi crawl budget.)
+  const lines = [
+    "User-agent: *",
+    "Disallow: /admin",
+    "Disallow: /nalog",
+    "Disallow: /moj-nalog",
+    "Disallow: /newsletter/odjava",
+    "Disallow: /uputstva",
+    "Disallow: /korpa",
+    "Disallow: /prijava",
+    "Disallow: /registracija",
+    "Disallow: /zaboravljena-lozinka",
+    "Disallow: /resetovanje-lozinke",
+    "Disallow: /blog/pretraga",
+    "Disallow: /kupon",
+  ];
   if (features.booking) {
     // Booking-flow state pages (/zakazivanje/:slug/podaci, /termin, ...) -
     // per-visit availability/form state, not content: infinite crawlable
@@ -48,7 +65,7 @@ export function buildRobotsTxt(base, features = FEATURES) {
 
 export async function robotsTxt(req, res, next) {
   try {
-    const base = `${req.protocol}://${req.get("host")}`;
+    const base = BUSINESS.siteUrl;
     res.type("text/plain");
     res.send(buildRobotsTxt(base));
   } catch (error) {
@@ -59,7 +76,7 @@ export async function robotsTxt(req, res, next) {
 
 export async function sitemapXml(req, res, next) {
   try {
-    const base = `${req.protocol}://${req.get("host")}`;
+    const base = BUSINESS.siteUrl;
     const xml = await cachedSeoText(`sitemap:${base}`, async () => {
       const urls = await sitemapService.getSitemapUrls(base);
 
@@ -86,7 +103,7 @@ export async function sitemapXml(req, res, next) {
 
 export async function llmsTxt(req, res, next) {
   try {
-    const base = `${req.protocol}://${req.get("host")}`;
+    const base = BUSINESS.siteUrl;
     const content = await cachedSeoText(`llms:${base}`, () => llmsTxtService.generateLlmsTxt(base));
     res.set("Cache-Control", "public, max-age=600");
     res.type("text/markdown");

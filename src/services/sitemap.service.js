@@ -52,6 +52,21 @@ async function safeList(fn, label) {
   }
 }
 
+// Prazna kategorija je noindex (vidi seo/builders/category.builder.js i blog.service.js), a sitemap ne sme da
+// nudi noindex stranice. Brojevi dolaze iz istih funkcija koje pune filtere na stranicama, pa se
+// "prazna" ovde i tamo računa isto.
+const CATEGORY_COUNTERS = {
+  post: (categories) => postService.attachPostCountsToCategories(categories),
+  product: (categories) => productService.attachProductCountsToCategories(categories),
+  service: (categories) => serviceService.attachServiceCountsToCategories(categories),
+};
+
+async function getIndexableCategories(domain) {
+  const categories = await categoryService.getPublicCategories(domain);
+  const counted = await CATEGORY_COUNTERS[domain](categories);
+  return counted.filter((category) => category.count > 0);
+}
+
 function toIso(date) {
   return date ? new Date(date).toISOString() : undefined;
 }
@@ -75,7 +90,7 @@ export async function getSitemapUrls(base) {
     safeList(() => businessPartnerService.listSlugsForSitemap(), "saradnici"),
     Promise.all(
       TAXONOMY_DOMAINS.map((domain) =>
-        FEATURES[TAXONOMY_DOMAIN_FEATURE[domain]] ? safeList(() => categoryService.getPublicCategories(domain), `kategorije (${domain})`) : Promise.resolve([])
+        FEATURES[TAXONOMY_DOMAIN_FEATURE[domain]] ? safeList(() => getIndexableCategories(domain), `kategorije (${domain})`) : Promise.resolve([])
       )
     ),
     Promise.all(

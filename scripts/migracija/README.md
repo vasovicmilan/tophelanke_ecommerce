@@ -36,4 +36,6 @@ Nova baza mora imati i uloge: `npm run seed:roles`.
 - Nisu preneti: wishlist, narudžbine "po narudžbini", partneri, brojači prodaje i povrata.
 - Detalji po artiklu: `podaci/izvestaj.json`.
 
+Napomena: `podaci/redirects.json` ima ručno ispravljene ciljeve (živi slugovi prodavnice). Ponovno pokretanje `pretvori.mjs` ih vraća na kratke slugove, pa posle toga pokreni `scripts/seed-redirects.js`.
+
 Skripta za pretvaranje: `node scripts/migracija/pretvori.mjs <odeca.items.json>`

@@ -1,41 +1,75 @@
-// One-off / idempotent: registers the fate of the old blog URLs that Google (and bots) still request.
-// "redirect" = 301 to the closest live page, "gone" = 410 for posts about features the shop does not have.
-// Safe to re-run (upsert by sourcePath). The Redirect table is read by legacyUrlMiddleware.
+// Idempotent: upisuje u tabelu preusmerenja sudbinu starih adresa koje Google (i botovi) još traže.
+// "redirect" = 301 na najbližu živu stranicu, "gone" = 410 za sadržaj koji više ne postoji.
+// Bezbedno za ponovno pokretanje (upsert po sourcePath). Tabelu čita legacyUrlMiddleware.
 //
-//   node scripts/seed-redirects.js            # dry run - only prints the plan
-//   node scripts/seed-redirects.js --apply    # writes to the database
+//   node scripts/seed-redirects.js            # proba - samo ispiše plan
+//   node scripts/seed-redirects.js --apply    # upis u bazu
 //
-// NOTE: the /blog/objava/... targets only work once those new posts are PUBLISHED (until then they 404).
+// Opšta pravila (bez unosa u tabelu) su u src/utils/legacy-url-rules.util.js: /blog/objava/<slug> -> /blog/<slug>,
+// /prodavnica/oznaka/* -> /prodavnica, /prodavnica/artikal/* (nemapirano) -> 410, /forum, /delivery, /cmp -> 410,
+// /partnerstvo -> /partnerski-program. Ovde su samo adrese sa tačnim, ručno izabranim ciljem.
+//
+// VAŽNO: blog članak je na /blog/<slug> (nema "/objava/"). Stari URL-ovi su postojali u oba oblika, pa se svaki upisuje dvaput.
+// Ciljni članci moraju biti OBJAVLJENI, inače se redirect završava na 404.
 import { withDb } from "./_bootstrap.js";
 import redirectService from "../src/services/redirect.service.js";
 
 const apply = process.argv.includes("--apply");
 
-const SIZE_GUIDE = "/blog/objava/kako-da-izaberete-pravu-velicinu-helanki-vodic-za-velicine-xs4xl";
-const HOW_TO_ORDER = "/blog/objava/kako-da-porucite-online-na-tophelanke-korak-po-korak";
-const HIGH_WAIST = "/blog/objava/helanke-visokog-struka-kako-da-izaberete-model-koji-vam-stoji";
+const SIZE_GUIDE = "/blog/kako-da-izaberete-pravu-velicinu-helanki-vodic-za-velicine-xs4xl";
+const HOW_TO_ORDER = "/blog/kako-da-porucite-online-na-tophelanke-korak-po-korak";
+const HIGH_WAIST = "/blog/helanke-visokog-struka-kako-da-izaberete-model-koji-vam-stoji";
 
-const old = (slug) => `/blog/objava/${slug}`;
+// [stari slug članka, tip, cilj, napomena]
+const BLOG = [
+  ["kako-odabrati-velicinu-bez-greske-vodic", "redirect", SIZE_GUIDE, "Stari vodič za veličine"],
+  ["vodic-za-pocetnike-kako-poruciti-odecu-online-korak-po-korak", "redirect", HOW_TO_ORDER, "Stari vodič za poručivanje"],
+  ["top-5-gresaka-koje-treba-izbeci-prilikom-online-kupovine-garderobe", "redirect", HOW_TO_ORDER, "Saveti za online kupovinu"],
+  ["kako-da-sigurno-kupujete-odecu-online-vodic-za-2025", "redirect", HOW_TO_ORDER, "Saveti za online kupovinu"],
+  ["5-sigurnosnih-saveta-za-porucivanje-zenske-garderobe-online", "redirect", HOW_TO_ORDER, "Saveti za online kupovinu"],
+  ["top-5-stilskih-kombinacija-sa-helankama-koje-su-u-trendu", "redirect", HIGH_WAIST, "Kombinovanje helanki (najposećenija stara stranica)"],
+  ["saveti-za-povrat-artikla-brzo-jednostavno-i-sigurno", "redirect", "/faq", "Povrat i zamena su u FAQ"],
+  ["zasto-je-tophelanke-proverena-i-bezbedna-web-prodavnica", "redirect", "/o-nama", "Stari tekst o prodavnici"],
+  ["zasto-tophelanke", "redirect", "/o-nama", "Stari tekst o prodavnici"],
+  ["zasto-su-nasi-fitness-kompleti-najbolje-resenje-za-aktivne-zene", "redirect", "/prodavnica/kategorija/fitness-kompleti", "Fitness kompleti"],
+  ["top-5-artikala-koje-ne-smete-propustiti-ovog-meseca", "redirect", "/prodavnica", "Stara preporuka artikala"],
+  ["top-5-razloga-zasto-su-helanke-bolji-izbor-od-farmerki", "redirect", "/blog", "Nema direktnog para, vodi na blog"],
+  ["zasto-je-online-kupovina-pametan-izbor-u-2025", "redirect", "/blog", "Nema direktnog para, vodi na blog"],
+  // trajno uklonjeno: opisuju funkcije koje prodavnica nema
+  ["registracija-naloga-kljuc-za-brzu-sigurniju-i-povoljniju-kupovinu", "gone", null, "Opisuje funkcije kojih nema"],
+  ["lista-zelja-tajna-pametne-kupovine-bez-rizika", "gone", null, "Lista želja ne postoji"],
+  ["kako-funkcionise-sistem-obavestenja-o-popustima-i-zasto-radi-u-vasu-korist", "gone", null, "Obaveštenja o popustima ne postoje"],
+];
+
+// stari slug proizvoda (kratak iz migracije, ili dug sa starog sajta koji Google pamti) -> živa adresa
+const PRODUCT_PAGE = (slug) => `/prodavnica/${slug}`;
+const PRODUCTS = [
+  ["helanke-re72-1", PRODUCT_PAGE("helanke-od-eko-koze-re72-1-rosen-gold")],
+  ["helanke-teksas-print", PRODUCT_PAGE("helanke-teksas-print-izgled-farmerki-univerzalna-velicina")],
+  ["helanke-teksas-print-denim-look-univerzalna-velicina", PRODUCT_PAGE("helanke-teksas-print-izgled-farmerki-univerzalna-velicina")],
+  ["helanke-pucka-v-izrez", PRODUCT_PAGE("helanke-od-eko-koze-pucka-v-izrez-crne")],
+  ["crne-helanke-sa-v-izrezom-i-visokim-strukom–pucka-model", PRODUCT_PAGE("helanke-od-eko-koze-pucka-v-izrez-crne")],
+  ["helanke-re72-3", PRODUCT_PAGE("helanke-od-eko-koze-re72-3-zlatne-i-crne")],
+  ["helanke-hurem", PRODUCT_PAGE("helanke-od-eko-koze-hurem-teget-sa-printom")],
+  ["fitness-kompletic", PRODUCT_PAGE("fitness-komplet-leopard-top-i-kratke-helanke-zlatni-i-srebrni")],
+  ["helanke-pucka", PRODUCT_PAGE("helanke-pucka-visokog-struka-crne-plave-sive")],
+  ["helanke-ml-5111", PRODUCT_PAGE("helanke-od-eko-koze-ml-5111-crne-visok-struk")],
+  ["helanke-ms2159-13", PRODUCT_PAGE("helanke-od-eko-koze-ms2159-13-crne-visok-struk")],
+  ["helanke-5246", PRODUCT_PAGE("helanke-od-eko-koze-5246-3d-print")],
+  ["helanke-1706", PRODUCT_PAGE("helanke-visokog-struka-1706-crne")],
+  ["helanke-9035", PRODUCT_PAGE("helanke-visokog-struka-9035-crne")],
+  ["crne-helanke-visokog-struka-9035", PRODUCT_PAGE("helanke-visokog-struka-9035-crne")],
+  // objavljeni na starom sajtu, a na novom još nema odgovarajućeg artikla: najbliža kategorija
+  ["helanke-r8005-2", "/prodavnica/kategorija/helanke"],
+  ["helanke-j2811", "/prodavnica/kategorija/helanke"],
+];
 
 const PLAN = [
-  // moved: a live equivalent exists
-  [old("kako-odabrati-velicinu-bez-greske-vodic"), "redirect", SIZE_GUIDE, "Stari vodič za veličine"],
-  [old("vodic-za-pocetnike-kako-poruciti-odecu-online-korak-po-korak"), "redirect", HOW_TO_ORDER, "Stari vodič za poručivanje"],
-  [old("top-5-gresaka-koje-treba-izbeci-prilikom-online-kupovine-garderobe"), "redirect", HOW_TO_ORDER, "Saveti za online kupovinu"],
-  [old("kako-da-sigurno-kupujete-odecu-online-vodic-za-2025"), "redirect", HOW_TO_ORDER, "Saveti za online kupovinu"],
-  [old("5-sigurnosnih-saveta-za-porucivanje-zenske-garderobe-online"), "redirect", HOW_TO_ORDER, "Saveti za online kupovinu"],
-  [old("top-5-stilskih-kombinacija-sa-helankama-koje-su-u-trendu"), "redirect", HIGH_WAIST, "Kombinovanje helanki"],
-  [old("saveti-za-povrat-artikla-brzo-jednostavno-i-sigurno"), "redirect", "/faq", "Povrat i zamena su u FAQ"],
-  [old("zasto-je-tophelanke-proverena-i-bezbedna-web-prodavnica"), "redirect", "/o-nama", "Stari tekst o prodavnici"],
-  [old("zasto-tophelanke"), "redirect", "/o-nama", "Stari tekst o prodavnici"],
-  [old("zasto-su-nasi-fitness-kompleti-najbolje-resenje-za-aktivne-zene"), "redirect", "/prodavnica/kategorija/fitness-kompleti", "Fitness kompleti"],
-  [old("top-5-artikala-koje-ne-smete-propustiti-ovog-meseca"), "redirect", "/prodavnica", "Stara preporuka artikala"],
-  [old("top-5-razloga-zasto-su-helanke-bolji-izbor-od-farmerki"), "redirect", "/blog", "Nema direktnog para, vodi na blog"],
-  [old("zasto-je-online-kupovina-pametan-izbor-u-2025"), "redirect", "/blog", "Nema direktnog para, vodi na blog"],
-  // removed for good: describe wishlist / price alerts / account perks the shop does not have
-  [old("registracija-naloga-kljuc-za-brzu-sigurniju-i-povoljniju-kupovinu"), "gone", null, "Opisuje funkcije kojih nema"],
-  [old("lista-zelja-tajna-pametne-kupovine-bez-rizika"), "gone", null, "Lista želja ne postoji"],
-  [old("kako-funkcionise-sistem-obavestenja-o-popustima-i-zasto-radi-u-vasu-korist"), "gone", null, "Obaveštenja o popustima ne postoje"],
+  ...BLOG.flatMap(([slug, type, target, note]) => [
+    [`/blog/objava/${slug}`, type, target, note],
+    [`/blog/${slug}`, type, target, note],
+  ]),
+  ...PRODUCTS.map(([slug, target]) => [`/prodavnica/artikal/${slug}`, "redirect", target, "Stari artikal sa starog sajta"]),
 ];
 
 await withDb("seed-redirects", async () => {

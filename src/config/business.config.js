@@ -19,9 +19,10 @@ export const BUSINESS = {
   // separate B2B number - not used by this shop (empty = hidden)
   b2bPhone: "",
   b2bPhoneHref: "",
-  // Canonical site origin. The edge (nginx / Cloudflare) should redirect the other host form
-  // (tophelanke.com -> www.tophelanke.com) so only one version gets indexed.
-  siteUrl: process.env.BASE_URL || "https://tophelanke.com",
+  // Canonical site origin: the bare domain, WITHOUT www. The edge (Cloudflare / nginx) 301s
+  // www.tophelanke.com -> tophelanke.com, so only one host gets indexed. Canonical tags, sitemap.xml,
+  // robots.txt and llms.txt all take their host from here, never from the request's Host header.
+  siteUrl: (process.env.BASE_URL || "https://tophelanke.com").replace(/\/+$/, ""),
   taxId: "100154658", // PIB
   registrationNumber: "07566905", // Matični broj
   address: {
