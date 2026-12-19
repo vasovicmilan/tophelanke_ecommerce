@@ -69,3 +69,11 @@ describe("business settings (admin-editable business identity)", () => {
     assert.deepEqual(getShopPolicy(), { defaultShippingPrice: 777, orderCommissionGraceDays: 30 });
   });
 });
+
+describe("resolveBusiness - B2B Instagram", () => {
+  it("stays empty when nothing is stored, takes a stored link and lets an empty string clear it", () => {
+    assert.ok(!resolveBusiness({}).b2bInstagram, "the shop has no B2B Instagram by default");
+    assert.equal(resolveBusiness({ b2bInstagram: "https://www.instagram.com/x" }).b2bInstagram, "https://www.instagram.com/x");
+    assert.equal(resolveBusiness({ b2bInstagram: "" }).b2bInstagram, null);
+  });
+});

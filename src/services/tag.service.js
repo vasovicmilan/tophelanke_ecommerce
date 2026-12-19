@@ -14,8 +14,8 @@ import {
 } from "../mappers/tag.mapper.js";
 import { generateUniqueSlug } from "../utils/slug.util.js";
 import { validationError, notFound, conflict, badRequest } from "../utils/error.util.js";
-import { logInfo } from "../utils/logger.util.js";
 import { isTagIndexable } from "../utils/tag-indexing.util.js";
+import { logInfo } from "../utils/logger.util.js";
 
 function ensureValidDomain(domain) {
   if (!CATEGORY_DOMAINS.includes(domain)) badRequest(`Domen mora biti jedan od: ${CATEGORY_DOMAINS.join(", ")}`);

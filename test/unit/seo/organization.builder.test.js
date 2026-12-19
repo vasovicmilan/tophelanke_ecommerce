@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import employeeService from "../../../src/services/employee.service.js";
 import runtimeSettingsCache from "../../../src/config/runtime-settings.cache.js";
 import { buildOrganizationJsonLd } from "../../../src/seo/organization.builder.js";
+import { BUSINESS } from "../../../src/config/business.config.js";
 
 function fakeReq({ protocol = "https", host = "tophelanke.com" } = {}) {
   return { protocol, get: (header) => (header === "host" ? host : null) };
@@ -71,5 +72,17 @@ describe("seo/organization.builder", () => {
 
     assert.equal(result.openingHoursSpecification.length, 1);
     assert.equal(result.openingHoursSpecification[0].opens, "08:00");
+  });
+});
+describe("seo/organization.builder Google profile", () => {
+  it("exposes the Google Business profile as sameAs and hasMap", async (t) => {
+    t.mock.method(employeeService, "getAggregateBusinessHours", async () => []);
+    // the shop has no Google Business link of its own by default - put one in sameAs for this test
+    const original = BUSINESS.sameAs;
+    BUSINESS.sameAs = [...original, "https://share.google/abc123"];
+    t.after(() => { BUSINESS.sameAs = original; });
+    const result = await buildOrganizationJsonLd(fakeReq());
+    assert.ok(result.sameAs.some((u) => u.includes("share.google")));
+    assert.ok(result.hasMap.includes("share.google"));
   });
 });

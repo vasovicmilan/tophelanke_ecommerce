@@ -148,3 +148,51 @@ describe("api-token-guard", () => {
     assert.equal(req.query.isActive, "true");
   });
 });
+
+describe("api-token-guard: video uploads", () => {
+  it("allows a blog-scoped token to upload a video for a post", (t) => {
+    const { error } = run(t, { method: "POST", path: "/uploads/posts/video", scopes: ["blog"], body: {} });
+    assert.equal(error, undefined);
+  });
+
+  it("still rejects a video upload for a scope that has no upload route", (t) => {
+    const { error } = run(t, { method: "POST", path: "/uploads/partners/video", scopes: ["blog"], body: {} });
+    assert.notEqual(error, undefined);
+  });
+});
+
+describe("api-token-guard: email campaigns (drafts only)", () => {
+  const scopes = ["newsletter"];
+
+  it("forces a created campaign to draft and drops scheduling", (t) => {
+    const { error, req } = run(t, { method: "POST", path: "/newsletter-campaigns", scopes, body: { title: "x", subject: "y", status: "scheduled", scheduledFor: "2030-01-01T10:00" } });
+    assert.equal(error, undefined);
+    assert.equal(req.body.status, "draft");
+    assert.equal(req.body.scheduledFor, undefined);
+  });
+
+  it("forces an edit of a scheduled campaign back to draft", (t) => {
+    const { error, req } = run(t, { method: "PUT", path: "/newsletter-campaigns/abc", scopes, body: { status: "scheduled", scheduledFor: "2030-01-01T10:00" } });
+    assert.equal(error, undefined);
+    assert.equal(req.body.status, "draft");
+    assert.equal(req.body.scheduledFor, undefined);
+  });
+
+  it("allows reading campaigns", (t) => {
+    assert.equal(run(t, { method: "GET", path: "/newsletter-campaigns", scopes, body: {} }).error, undefined);
+    assert.equal(run(t, { method: "GET", path: "/newsletter-campaigns/abc/edit", scopes, body: {} }).error, undefined);
+  });
+
+  it("never lets a token send or delete a campaign, or read subscribers", (t) => {
+    for (const [method, path] of [["PUT", "/newsletter-campaigns/abc/send"], ["DELETE", "/newsletter-campaigns/abc"], ["GET", "/newsletter-subscribers"], ["GET", "/subscribers"]]) {
+      const { error } = run(t, { method, path, scopes, body: {} });
+      assert.notEqual(error, undefined, `${method} ${path}`);
+      assert.equal(error.statusCode, 403);
+    }
+  });
+
+  it("needs the newsletter scope, other scopes do not unlock campaigns", (t) => {
+    const { error } = run(t, { method: "POST", path: "/newsletter-campaigns", scopes: ["blog", "materials", "site"], body: {} });
+    assert.equal(error.statusCode, 403);
+  });
+});

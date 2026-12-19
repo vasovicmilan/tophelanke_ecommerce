@@ -2,7 +2,8 @@ import { FEATURES } from "../../../config/features.config.js";
 import { SIZES, MEASUREMENTS, PRODUCT_KINDS, inferProductKind } from "../../../utils/variation.util.js";
 import { DEFAULT_PRODUCT_KIND } from "../../../config/shop.config.js";
 import { BLOG_BLOCK_TYPES } from "../../../models/schemas/content.blog.schema.js";
-import { renderImage } from "../../../utils/html.util.js";
+import { applyFormSteps } from "../../../utils/form-steps.util.js";
+import { renderImage, imagePreviewUrl } from "../../../utils/html.util.js";
 import { buildAdminPagination, markSortableColumns, buildSortState } from "../../../utils/admin-list.util.js";
 export const SORT_MAP = {
   naziv: "name",
@@ -308,9 +309,10 @@ export function prepareProductFormData(product, { categoryOptions = [], tagOptio
       accept: "image/*",
       required: false,
       width: 6,
-      preview: values.image?.url,
+      preview: imagePreviewUrl(values.image),
     },
     { name: "imageDesc", label: "Opis slike (alt tekst)", type: "text", width: 6, required: true, value: values.image?.imgDesc || "" },
+    { name: "brand", label: "Brend (proizvođač)", type: "text", width: 6, value: values.brand || "", help: "Npr. Herbalife. Upisuje se u podatke koje čitaju Google i AI pretraživači; ako ostane prazno, brend se ne navodi." },
     {
       name: "badge",
       label: "Oznaka",
@@ -350,7 +352,7 @@ export function prepareProductFormData(product, { categoryOptions = [], tagOptio
       type: "checkbox",
       width: 6,
       value: values.madeToOrder,
-      help: "Artikal se ne drži na lageru već se naručuje po zahtevu. Kad varijanta nema stanja, sajt umesto 'Nema na stanju' prikazuje 'Dostupno po narudžbini' i dugme 'Pošalji upit' (kontakt forma unapred popunjena nazivom artikla). Varijante koje imaju stanja i dalje se kupuju normalno kroz korpu.",
+      help: "Artikal se ne drži na lageru već se naručuje/pravi po zahtevu. Kad varijanta nema stanja, sajt umesto 'Nema na stanju' prikazuje 'Dostupno po narudžbini' i dugme 'Pošalji upit' (kontakt forma unapred popunjena nazivom artikla). Varijante koje imaju stanja i dalje se kupuju normalno kroz korpu.",
     },
     { name: "isActive", label: "Aktivan", type: "checkbox", width: 6, value: values.isActive },
   ];
@@ -367,11 +369,40 @@ export function prepareProductFormData(product, { categoryOptions = [], tagOptio
     relatedPostCount ? `${relatedPostCount} povezan${relatedPostCount === 1 ? "" : "ih"} post${relatedPostCount === 1 ? "" : "ova"}` : null,
   ].filter(Boolean);
 
+  // The edit form is long, so it is split into steps like the blog post form (applyFormSteps ->
+  // public/js/admin-form-steps.js). Fields are first put in step order, then each step is marked at
+  // its first field. Without JavaScript the steps are plain titled sections.
+  const STEP_ORDER = [
+    "name", "sku", "brand", "shortDescription",
+    "longDescription", "faq",
+    "categories", "tags",
+    "variations", "shippingClass", "priceOnRequest", "madeToOrder",
+    "relatedProducts", "crossSellProducts", "relatedServices", "relatedPosts",
+    "productImage", "imageDesc", "badge", "isActive",
+  ];
+  const rank = (name) => {
+    const i = STEP_ORDER.indexOf(name);
+    return i === -1 ? STEP_ORDER.length : i;
+  };
+  const ordered = foldDelivery(fields, values)
+    .map((f, i) => ({ f, i }))
+    .sort((a, b) => rank(a.f.name) - rank(b.f.name) || a.i - b.i)
+    .map(({ f }) => f);
+  const stepped = applyFormSteps(ordered, [
+    { title: "Osnovno" },
+    { title: "Opis i pitanja", first: "longDescription" },
+    { title: "Kategorije i oznake", first: "categories" },
+    { title: "Varijante i prodaja", first: "variations" },
+    { title: "Povezani sadržaj", first: "relatedProducts" },
+    { title: "Slika i objava", first: "productImage" },
+  ]);
+
   return {
     formAction: `/admin/proizvodi/${product.id}`,
     formEnctype: "multipart/form-data",
     isEdit: true,
-    fields: foldDelivery(fields, values),
+    fields: stepped.fields,
+    stepped: stepped.stepped,
     relatedSummary,
     submitLabel: "Sačuvaj izmene",
     cancelUrl: "/admin/proizvodi",
@@ -416,7 +447,7 @@ export function prepareProductDetailsMediaStepData(product, { categoryOptions = 
       accept: "image/*",
       required: !product.image,
       width: 6,
-      preview: product.image?.url,
+      preview: imagePreviewUrl(product.image),
       help: "Obavezna da bi proizvod mogao biti objavljen u koraku 3.",
     },
     { name: "imageDesc", label: "Opis slike (alt tekst)", type: "text", width: 6, required: !!product.image || undefined, value: product.image?.imgDesc || "" },
@@ -499,6 +530,7 @@ export function prepareProductSeoPublishStepData(product, { productOptions = [],
         { name: "answer", label: "Odgovor", type: "textarea", required: true },
       ],
     },
+    { name: "brand", label: "Brend (proizvođač)", type: "text", width: 6, value: product.brand || "", help: "Npr. Herbalife. Upisuje se u podatke koje čitaju Google i AI pretraživači; ako ostane prazno, brend se ne navodi." },
     {
       name: "badge",
       label: "Oznaka",
@@ -538,7 +570,7 @@ export function prepareProductSeoPublishStepData(product, { productOptions = [],
       type: "checkbox",
       width: 6,
       value: false,
-      help: "Artikal se ne drži na lageru već se naručuje po zahtevu. Kad varijanta nema stanja, sajt umesto 'Nema na stanju' prikazuje 'Dostupno po narudžbini' i dugme 'Pošalji upit' (kontakt forma unapred popunjena nazivom artikla). Varijante koje imaju stanja i dalje se kupuju normalno kroz korpu.",
+      help: "Artikal se ne drži na lageru već se naručuje/pravi po zahtevu. Kad varijanta nema stanja, sajt umesto 'Nema na stanju' prikazuje 'Dostupno po narudžbini' i dugme 'Pošalji upit' (kontakt forma unapred popunjena nazivom artikla). Varijante koje imaju stanja i dalje se kupuju normalno kroz korpu.",
     },
     {
       name: "isActive",

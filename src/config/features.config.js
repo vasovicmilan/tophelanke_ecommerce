@@ -50,6 +50,9 @@ export const FEATURES = {
   // above stay available to the shop on their own.
   vouchers: booking,
   partners: shop || booking,
+  // gift vouchers (poklon vaučeri) exist only together with appointment booking; discount coupons
+  // above stay available to the shop on their own.
+  vouchers: booking,
   employees: booking,
   // the public "our team" pages (Expert profiles) present the people who perform the services, so a
   // shop or blog on its own has no use for them

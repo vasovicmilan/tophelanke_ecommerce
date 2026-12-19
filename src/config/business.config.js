@@ -1,11 +1,16 @@
-// Single source of truth for the shop's business identity - name, legal data and contact channels.
-// Used by the contact page, footer, e-mails, PDFs and the Organization JSON-LD.
-//
-// These are only the CODE DEFAULTS: once an admin saves "Podaci o firmi" in Podešavanja sajta
-// (SiteSettings.business), those values override them live - see resolveBusiness() /
-// applyBusinessSettings() below. SITE_NAME / SUPPORT_EMAIL / ADMIN_EMAIL / BASE_URL env variables
-// are honoured as defaults (precedence: admin settings > env > this file).
-export const BUSINESS = {
+// Single source of truth for the shop's real-world business identity -
+// name, legal data and contact channels. Consumed by both the
+// public contact page (index.presenter.js) and the site-wide Organization
+// JSON-LD (seo/organization.builder.js), so a future address/phone change
+// only needs updating here once instead of drifting between the two.
+// WHITE_LABEL=true: nova klijentska instanca (npr. samo prodavnica + blog). Kodni default-i
+// ispod (naziv, PIB, adresa, telefon, društvene mreže, domen...) pripadaju ovom sajtu (TopHelanke) i NE
+// smeju da procure na tuđ sajt (Organization JSON-LD, footer, pravne stranice, canonical), pa se
+// u tom režimu zamenjuju neutralnim vrednostima - naziv iz SITE_NAME, ostalo prazno dok admin ne
+// popuni "Podaci o firmi" u Podešavanjima sajta.
+export const WHITE_LABEL = /^(1|true|yes)$/i.test(String(process.env.WHITE_LABEL || "").trim());
+
+const SHOP_BUSINESS = {
   name: process.env.SITE_NAME || "TopHelanke",
   legalName: "Arius Systems - Top Helanke",
   alternateName: "Top Helanke",
@@ -19,6 +24,7 @@ export const BUSINESS = {
   // separate B2B number - not used by this shop (empty = hidden)
   b2bPhone: "",
   b2bPhoneHref: "",
+  b2bInstagram: "",
   // Canonical site origin: the bare domain, WITHOUT www. The edge (Cloudflare / nginx) 301s
   // www.tophelanke.com -> tophelanke.com, so only one host gets indexed. Canonical tags, sitemap.xml,
   // robots.txt and llms.txt all take their host from here, never from the request's Host header.
@@ -36,6 +42,30 @@ export const BUSINESS = {
   logo: "/images/site/default-og.webp",
   sameAs: ["https://www.instagram.com/tophelanke021", "https://www.tiktok.com/@tophelanke021"],
 };
+
+const NEUTRAL_NAME = process.env.SITE_NAME || "Moja firma";
+const NEUTRAL_BUSINESS = {
+  name: NEUTRAL_NAME,
+  legalName: NEUTRAL_NAME,
+  alternateName: null,
+  tagline: "",
+  email: process.env.SUPPORT_EMAIL || "",
+  adminEmail: process.env.ADMIN_EMAIL || process.env.SUPPORT_EMAIL || "",
+  phone: "",
+  phoneHref: "",
+  b2bPhone: "",
+  b2bPhoneHref: "",
+  b2bInstagram: "",
+  siteUrl: process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`,
+  taxId: null,
+  registrationNumber: null,
+  address: { streetAddress: "", addressLocality: "", postalCode: "", addressCountry: "RS", full: "" },
+  geo: { latitude: null, longitude: null },
+  logo: "/images/site/default-og.webp",
+  sameAs: [],
+};
+
+export const BUSINESS = WHITE_LABEL ? { ...NEUTRAL_BUSINESS } : { ...SHOP_BUSINESS };
 
 // Snapshot of the code/env defaults, taken before any admin override is applied.
 export const DEFAULT_BUSINESS = JSON.parse(JSON.stringify(BUSINESS));
@@ -66,11 +96,11 @@ export function resolveBusiness(stored) {
   const base = JSON.parse(JSON.stringify(DEFAULT_BUSINESS));
   if (!stored) return base;
   const out = { ...base };
-  for (const key of ["name", "legalName", "alternateName", "email", "adminEmail", "phone", "b2bPhone", "taxId", "registrationNumber"]) {
+  for (const key of ["name", "legalName", "alternateName", "email", "adminEmail", "phone", "b2bPhone", "b2bInstagram", "taxId", "registrationNumber"]) {
     if (isFilled(stored[key])) out[key] = stored[key].trim();
   }
   // optional identifiers may be cleared on purpose (not yet registered) - an explicit "" stored wins
-  for (const key of ["taxId", "registrationNumber", "alternateName", "b2bPhone"]) {
+  for (const key of ["taxId", "registrationNumber", "alternateName", "b2bPhone", "b2bInstagram"]) {
     if (typeof stored[key] === "string" && stored[key].trim() === "") out[key] = null;
   }
   out.address = { ...base.address };

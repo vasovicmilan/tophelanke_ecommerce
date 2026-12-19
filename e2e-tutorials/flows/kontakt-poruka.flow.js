@@ -32,7 +32,14 @@ export async function run({ page, browser, tut, mobile, scenarioId }) {
     await typeSlowly(page.locator("#contact-email"), email);
   });
   await tut.step("kontakt-tema-poruka", async () => {
-    await page.locator("#contact-topic").selectOption("Veličina i model");
+    // Tema je lista (select) kad su vaučeri isključeni (prodavnica bez rezervacija), a običan tekst kad su
+    // uključeni (tada se tema "Poklon vaučer" otvara upisivanjem) - tutorijal radi u oba slučaja.
+    const topic = page.locator("#contact-topic");
+    if ((await topic.evaluate((el) => el.tagName)) === "SELECT") {
+      await selectOptionVisibly(topic, "Veličina i model");
+    } else {
+      await typeSlowly(topic, "Veličina i model");
+    }
     await typeSlowly(page.locator("#contact-message"), "Zanima me koja veličina helanki odgovara mojim merama i da li su neprozirne.");
   });
   await tut.step("kontakt-pristanak", async () => {
